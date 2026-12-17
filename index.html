@@ -352,6 +352,9 @@
   .bottom-nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .bottom-nav button[aria-current="page"]{color:#8FA2FF}
   .bottom-nav button[aria-current="page"] svg{filter:drop-shadow(0 0 6px rgba(143,162,255,.65))}
+  .plain-lead{color:var(--muted);font-size:14.5px;line-height:1.8;margin-top:16px}
+  .plain-lead b{color:#FFD166;font-weight:700}
+  details.fold > .note:first-of-type{margin-top:12px}
   @media(max-width:380px){.hero h1{font-size:42px}.page-head h2{font-size:36px}.fortune-grid{gap:8px}.fortune-card{padding:16px 12px}.wheel-label{min-width:66px;padding:6px 8px}.wheel-label b{font-size:16px}}
 </style>
 </head>
@@ -433,7 +436,7 @@
   </section>
 
   <nav class="chips" id="chips" aria-label="結果目錄">
-    <a href="#s-chart">四柱排盤</a><a href="#s-read">喜用神分析</a><a href="#s-pattern">格局神煞</a><a href="#s-luck">大運流年</a><a href="#s-today">今日提醒</a><a href="#s-habit">日常習慣</a><a href="#s-life">姓名飲食</a>
+    <a href="#s-chart">你的出生密碼</a><a href="#s-read">你最需要甚麼</a><a href="#s-pattern">性格標籤</a><a href="#s-luck">人生階段</a><a href="#s-today">今日提醒</a><a href="#s-habit">日常習慣</a><a href="#s-life">姓名飲食</a>
   </nav>
 
   <section id="empty-state" hidden></section>
@@ -1255,6 +1258,79 @@ function branchDictHTML(){
   "</tbody></table></div><p class=\"note\">生肖性格與「遇支密碼」原書多用絕對語氣且含性別刻板，本版只保留地支結構；運年主題一律先過用神關。身體部位對應不作健康判斷，故不列。</p>";
 }
 
+
+/* ---------- 通俗說明：先講結論，術語收進「專業詳情」 ---------- */
+var PLAIN_STEM=[
+"甲木像大樹，傳統上重視成長和方向","乙木像藤蔓花草，傳統上較柔韌、善於適應",
+"丙火像太陽，傳統上較開朗、喜歡表達","丁火像燈火，傳統上較細膩、專注",
+"戊土像高山大地，傳統上較穩定、能承擔","己土像田園泥土，傳統上較包容、善於照顧細節",
+"庚金像堅硬的金屬，傳統上較果斷、重原則","辛金像珠玉，傳統上較精細、重品質",
+"壬水像江河大海，傳統上思路較廣、善於變通","癸水像雨露，傳統上較敏感、善於滋潤身邊的人"];
+var PLAIN_EL=["成長與學習","熱情與表達","穩定與規律","秩序與決斷","冷靜與變通"];
+var PLAIN_EL_DO=[
+"多接觸大自然、保持學習和成長，對你較有幫助",
+"見陽光、適量運動、把想法說出來，對你較有幫助",
+"生活規律、環境安定、一步一步做事，對你較有幫助",
+"整理事情、定下清楚規則、果斷取捨，對你較有幫助",
+"留時間休息和思考、保持彈性，對你較有幫助"];
+function plainRel(meEl,el){
+  return ["你自己和同輩的力量","表達、創作和技能","實際成果和金錢資源","責任、規則和壓力","學習、休息和身邊人的支援"][mod(el-meEl,5)];
+}
+function plainTone(tone){ return tone.cls==="good"?"較順手":tone.cls==="warn"?"宜放慢":"平穩"; }
+function plainLevelShort(level){
+  return {"身強":"力量充足","身弱":"需要支援","中和":"較為平衡","從格候選":"一邊特別突出","專旺候選":"自己一邊特別強"}[level]||level;
+}
+function plainLevelText(level){
+  if(level==="身強") return "你自己的力量比較充足，重點不是再加支援，而是讓力量有出口，例如表達想法、完成事情和承擔責任。";
+  if(level==="身弱") return "你自己的力量較容易被消耗，宜先得到休息、學習和身邊人的支援，站穩之後再承擔更多，不必事事硬撐。";
+  if(level==="從格候選") return "命盤裡某一種力量特別突出，傳統上認為宜順著大方向行事，不宜硬碰；這只是候選判斷，實際仍要看人生階段如何變化。";
+  if(level==="專旺候選") return "代表你自己的一邊特別強，傳統上認為宜順勢發揮自己的長處，不宜刻意壓抑；這只是候選判斷。";
+  return "你的力量和外在要求大致平衡，不需要大改，只作輕微調整，令生活更順暢便可。";
+}
+function stripTags(x){ return String(x).replace(/<[^>]*>/g,""); }
+function plainPatternNote(name){
+  if(/建祿/.test(name)) return "簡單來說，你自己的力量有根基，傳統上較能靠自己站穩。";
+  if(/月刃|羊刃/.test(name)) return "簡單來說，你自主的一面較強，重點是把力量用在合適的地方。";
+  if(/候選/.test(name)) return "命盤同時有幾個可能的重點，所以不強行只定一個類型，宜配合整體平衡一起看。";
+  if(/正官/.test(name)) return "簡單來說，規則、責任和正式身份是你命盤較突出的主題。";
+  if(/七殺/.test(name)) return "簡單來說，挑戰和壓力是你命盤較突出的主題，重點是學會把壓力變成動力。";
+  if(/正財/.test(name)) return "簡單來說，實際、穩定和好好管理資源是你命盤較突出的主題。";
+  if(/偏財/.test(name)) return "簡單來說，機會、社交和靈活應變是你命盤較突出的主題。";
+  if(/食神/.test(name)) return "簡單來說，表達、創作和享受生活是你命盤較突出的主題。";
+  if(/傷官/.test(name)) return "簡單來說，創意和表達是你命盤較突出的主題，說話時留一點餘地會更順利。";
+  if(/正印/.test(name)) return "簡單來說，學習、休息和身邊人的支援是你命盤較突出的主題。";
+  if(/偏印/.test(name)) return "簡單來說，獨立思考和鑽研興趣是你命盤較突出的主題。";
+  if(/比肩|劫財/.test(name)) return "簡單來說，自主和同輩朋友是你命盤較突出的主題。";
+  return "這是傳統的歸類名稱，只用來概括命盤的整體結構，不代表好壞。";
+}
+var PLAIN_SHENSHA={
+"天乙貴人":"容易得到別人幫助的標籤","紅艷":"感情和吸引力方面的傳統標籤",
+"祿神":"自己有根基、能靠自己做事的標籤","文昌":"學習和文書方面的標籤",
+"詞館":"說話和表達方面的標籤","羊刃":"自主力量較強的標籤，吉凶要看整體平衡",
+"金輿祿":"傳統的輔助標籤","福星貴人":"傳統的輔助標籤","天廚貴人":"傳統的輔助標籤",
+"國印貴人":"正式事務方面的標籤","將星":"承擔和組織事情的標籤",
+"驛馬":"走動、出行和環境轉變的標籤","華蓋":"藝術、鑽研和喜歡獨處的標籤",
+"紅鸞":"喜慶和感情方面的傳統標籤","咸池（桃花）":"社交緣和吸引力的標籤",
+"天喜":"喜事和開朗心情的傳統標籤","孤辰":"較獨立、喜歡自己空間的標籤",
+"寡宿":"較安靜內斂的標籤","亡神":"人際和說話宜多留意的標籤",
+"囚獄":"容易感到受束縛的傳統標籤，只作提醒","劫煞":"做事較進取、也要防太急的標籤",
+"五富":"金錢資源方面的傳統標籤","毛頭（消費）":"消費宜節制的提醒",
+"大耗":"消費宜節制的提醒","天醫":"助人和鑽研方面的標籤",
+"空亡":"某些事情較難落實的低權重標籤"};
+function plainShenshaHits(c,a){
+  var ps=present(c), out=[];
+  shenshaTable(c).forEach(function(x){
+    x.bs.forEach(function(b){
+      if(!ps.some(function(q){return q.b===b;})) return;
+      var el=BRANCH_EL[b];
+      var note=a.xi.indexOf(el)>=0?"它所屬的力量正是你需要的，傳統上影響較明顯":
+               a.ji.indexOf(el)>=0?"它所屬的力量不是你最需要的，作用較弱，不必太在意":"作用中性";
+      out.push("<b>"+x.n+"</b>——"+(PLAIN_SHENSHA[x.n]||"傳統標籤")+"；"+note+"。");
+    });
+  });
+  return out;
+}
+
 /* ---------- 呈現 ---------- */
 function render(c){
   var a=analyse(c), luck=luckPillars(c), inp=c.inp;
@@ -1265,90 +1341,169 @@ function render(c){
     var el=document.getElementById("wheel-"+i);
     if(el) el.textContent=pl.none?"不詳":STEMS[pl.s]+BRANCHES[pl.b];
   });
-  /* 四柱 */
+  /* 四柱（通俗版：先講結論，術語收進專業詳情） */
   var meta = "西曆 "+inp.date+(inp.noTime?"（時辰不詳）":" "+inp.time)+
     (inp.place?" · "+esc(inp.place):"")+" · "+(inp.gender==="f"?"女命":"男命")+
     " · 八字年份 <b>"+c.baziYear+" 年（"+STEMS[c.pillars[0].s]+BRANCHES[c.pillars[0].b]+"，生肖"+ZODIAC[c.pillars[0].b]+"）</b>"+
     " · 月令始於<b>"+c.curJie.n+"</b> · 子時按 "+(inp.zi===23?"23:00":"00:00")+" 換日";
+  var metaPlain = "出生："+inp.date+(inp.noTime?"（時間不詳）":" "+inp.time)+
+    (inp.place?" · "+esc(inp.place):"")+" · "+(inp.gender==="f"?"女":"男")+
+    " · 生肖<b>"+ZODIAC[c.pillars[0].b]+"</b>";
+  var pillarRoles=["家庭早年","成長工作","你自己","想法長遠"];
   var pillars=c.pillars.map(function(p,i){
-    if(p.none) return '<div class="pillar"><div class="t">'+p.t+'</div><div class="unknown">時辰不詳<br>不作推測</div></div>';
-    var god = i===2 ? '<div class="god me-tag">日主</div>' : '<div class="god">'+tenGod(c.me,p.s)+'</div>';
-    var hid = HIDDEN[p.b].map(function(h){
-      return '<span class="c'+stemEl(h)+'">'+STEMS[h]+'</span> <span class="hg">'+tenGod(c.me,h)+'</span>';
-    }).join("<br>");
-    return '<div class="pillar'+(i===2?" me":"")+'"><div class="t">'+p.t+'</div>'+god+
+    if(p.none) return '<div class="pillar"><div class="t">'+p.t+'</div><div class="unknown">時間不詳<br>不作推測</div></div>';
+    return '<div class="pillar'+(i===2?" me":"")+'"><div class="t">'+p.t+'</div>'+
+      '<div class="god'+(i===2?" me-tag":"")+'">'+pillarRoles[i]+'</div>'+
       '<div class="gz"><span class="c'+stemEl(p.s)+'">'+STEMS[p.s]+'</span></div>'+
       '<div class="gz"><span class="c'+BRANCH_EL[p.b]+'">'+BRANCHES[p.b]+'</span></div>'+
-      '<div class="el">'+ELS[stemEl(p.s)]+" / "+ELS[BRANCH_EL[p.b]]+'<br>支'+tenGod(c.me,branchPseudoStem(p.b))+'</div>'+
-      '<div class="hidden">'+hid+'</div></div>';
+      '<div class="el">'+ELS[stemEl(p.s)]+" / "+ELS[BRANCH_EL[p.b]]+'</div></div>';
+  }).join("");
+  var pillarsPro=c.pillars.map(function(p,i){
+    if(p.none) return "<li><b>"+p.t+"</b>——時辰不詳，不作推測。</li>";
+    var hid=HIDDEN[p.b].map(function(h){return STEMS[h]+"（"+tenGod(c.me,h)+"）";}).join("、");
+    return "<li><b>"+p.t+" "+STEMS[p.s]+BRANCHES[p.b]+"</b>——天干"+STEMS[p.s]+
+      (i===2?"為日主":"為"+tenGod(c.me,p.s))+"；地支"+BRANCHES[p.b]+"藏干："+hid+
+      "；支"+tenGod(c.me,branchPseudoStem(p.b))+"。</li>";
   }).join("");
   var bars=[0,1,2,3,4].map(function(e){
     var pct=Math.round(a.sc[e]/a.total*100);
     return '<div class="bar"><span class="c'+e+'">'+ELS[e]+'</span><div class="track"><div class="fill" style="width:'+pct+'%;background:'+EL_COLOR[e]+'"></div></div><span class="pct">'+pct+'%</span></div>';
   }).join("");
+  var elOrder=[0,1,2,3,4].sort(function(x,y){return a.sc[y]-a.sc[x];});
   document.getElementById("s-chart").innerHTML =
-    '<div class="sec-head"><span class="no">其一</span><h2>四柱排盤</h2></div>'+
-    '<p class="chart-meta">'+meta+'</p><div class="pillars">'+pillars+'</div>'+
-    '<div class="legend">'+ELS.map(function(e,i){return '<span><i style="background:'+EL_COLOR[i]+'"></i>'+e+'</span>';}).join("")+'<span>每柱下方為地支藏干及其十神</span></div>'+
-    '<h3 class="sub">五行分佈</h3><div class="bars">'+bars+'</div>'+
-    '<p class="note">按天干、藏干分權計算，月令加重，並已按合局改判勢力。分佈只顯示力量多寡，並不代表「缺甚麼便要補甚麼」。</p>'+
+    '<div class="sec-head"><span class="no">其一</span><h2>你的出生密碼</h2></div>'+
+    '<p class="sec-sub">八字就是把出生年、月、日、時各寫成一組字，一共四組，所以專業上叫「四柱」。日柱上面的一個字代表你自己，專業上叫「日主」，以下金色框就是它。</p>'+
+    '<p class="chart-meta">'+metaPlain+'</p><div class="pillars">'+pillars+'</div>'+
+    '<div class="legend">'+ELS.map(function(e,i){return '<span><i style="background:'+EL_COLOR[i]+'"></i>'+e+'</span>';}).join("")+'</div>'+
+    '<ul class="plain">'+
+    '<li><b>年柱</b>——傳統上看家庭背景和早年環境。</li>'+
+    '<li><b>月柱</b>——看成長環境，以及做事和工作的方式；它對整體影響最大。</li>'+
+    '<li><b>日柱</b>——代表你自己，也是所有判斷的中心。</li>'+
+    '<li><b>時柱</b>——看內心想法和長遠的方向。</li></ul>'+
+    '<h3 class="sub">五種力量有多少</h3>'+
+    '<p class="sec-sub">「五行」就是木、火、土、金、水五種力量。下圖顯示你的命盤裡，每種力量佔多少。</p>'+
+    '<div class="bars">'+bars+'</div>'+
+    '<div class="callout"><b>一句話結論：</b>你的命盤裡'+ELS[elOrder[0]]+'最多（約 '+Math.round(a.sc[elOrder[0]]/a.total*100)+'%），'+ELS[elOrder[4]]+'最少（約 '+Math.round(a.sc[elOrder[4]]/a.total*100)+'%）。最多不等於最好，最少也不等於要立刻補；真正需要甚麼，要看下一部分整體是否平衡。</div>'+
+    '<details class="fold"><summary>專業詳情：藏干、十神與排盤依據</summary>'+
+    '<p class="note">「藏干」是每個地支裡面藏著的其他力量；「十神」是其他字和你之間的關係名稱（例如代表學習、表達、資源或責任）；「月令」是出生月份的季節力量。</p>'+
+    '<p class="note">'+meta+'</p><ul class="plain">'+pillarsPro+'</ul>'+
+    '<p class="note">五行分佈按天干、藏干分權計算，月令加重，並已按合局改判勢力。分佈只顯示力量多寡，並不代表「缺甚麼便要補甚麼」。</p>'+
     '<p class="note">胎元：'+STEMS[mod(c.pillars[1].s+1,10)]+BRANCHES[mod(c.pillars[1].b+3,12)]+'（月干進一位、月支進三位，只作標籤）。一格十五年（流派標籤）：年柱約 0–15 歲、月柱 15–30、日柱 30–45、時柱 45–60，其後循環；每柱干支是否喜用只作階段主題，不作壽命推論。</p>'+
-    '<details class="fold"><summary>十二地支字典</summary>'+branchDictHTML()+'</details>';
+    '<details class="fold"><summary>十二地支字典</summary>'+branchDictHTML()+'</details></details>';
 
-  /* 喜用神 */
+  /* 你最需要甚麼（喜用神，通俗版） */
   var rels=relations(c,a);
   var complex = (a.ratio<0.22||a.ratio>0.78||rels.some(function(r){return /三合|天干相合/.test(r);}));
+  var seasonPlain={2:"春天",3:"春天",4:"春末",5:"夏天",6:"夏天",7:"夏末",8:"秋天",9:"秋天",10:"秋末",11:"冬天",0:"冬天",1:"冬末"}[c.pillars[1].b];
   document.getElementById("s-read").innerHTML =
-    '<div class="sec-head"><span class="no">其二</span><h2>喜用神分析</h2></div>'+
-    '<p class="sec-sub">以下按固定次序逐步推論，並列明每一步的理由，而非只給結論。</p>'+
-    '<div class="verdict"><div><div class="lab">日主</div><div class="big c'+c.meEl+'">'+STEMS[c.me]+ELS[c.meEl]+'</div></div>'+
-    '<div><div class="lab">初步強弱</div><div class="big">'+a.level+'</div></div>'+
-    '<div><div class="lab">喜用五行</div><div class="tags" style="margin-top:7px">'+a.xi.map(function(e){return '<span class="tag">'+ELS[e]+'（'+relName(c.meEl,e).split("（")[1].replace("）","")+'）</span>';}).join("")+'</div></div>'+
-    (a.ji.length?'<div><div class="lab">較忌</div><div class="tags" style="margin-top:7px">'+a.ji.map(function(e){return '<span class="tag dim">'+ELS[e]+'</span>';}).join("")+'</div></div>':"")+
+    '<div class="sec-head"><span class="no">其二</span><h2>你最需要甚麼</h2></div>'+
+    '<p class="sec-sub">先講結論：你自己是甚麼狀態、甚麼最能幫助你。想知道一步步怎樣算出來，可以展開最下面的「專業詳情」。</p>'+
+    '<div class="verdict"><div><div class="lab">代表你的字</div><div class="big c'+c.meEl+'">'+STEMS[c.me]+ELS[c.meEl]+'</div></div>'+
+    '<div><div class="lab">你的力量</div><div class="big">'+plainLevelShort(a.level)+'</div></div>'+
+    '<div><div class="lab">最能幫助你</div><div class="tags" style="margin-top:7px">'+a.xi.map(function(e){return '<span class="tag">'+ELS[e]+'</span>';}).join("")+'</div></div>'+
+    (a.ji.length?'<div><div class="lab">不宜再加太多</div><div class="tags" style="margin-top:7px">'+a.ji.map(function(e){return '<span class="tag dim">'+ELS[e]+'</span>';}).join("")+'</div></div>':"")+
     '</div>'+
-    '<ol class="chain">'+a.steps.map(function(s){return '<li><h3>'+s.h+'</h3><p>'+s.p+'</p></li>';}).join("")+'</ol>'+
+    '<div class="callout"><b>一句話結論：</b>'+PLAIN_STEM[c.me]+'。'+plainLevelText(a.level)+
+    '最能幫助你回復平衡的是<b>'+a.xi.map(function(e){return ELS[e];}).join("、")+'</b>。</div>'+
+    '<p class="plain-lead">幾個名詞先說清楚：<b>「喜用神」</b>就是最能幫助你回復平衡的力量；<b>「忌神」</b>是再增加便容易失衡的力量；<b>「調候」</b>是看出生季節太冷或太熱，需要怎樣調節。以下會盡量用日常說話，不必背名詞。</p>'+
+    '<h3 class="sub">對你較有幫助的方向</h3><ul class="plain">'+
+    a.xi.map(function(e){return '<li><b>'+ELS[e]+'（'+PLAIN_EL[e]+'）</b>——'+PLAIN_EL_DO[e]+'。在你的命盤裡，它代表'+plainRel(c.meEl,e)+'。</li>';}).join("")+'</ul>'+
+    (a.ji.length?'<p class="plain-lead">傳統上，'+a.ji.map(function(e){return ELS[e];}).join("、")+'再增加較容易令整體失衡，所以不建議刻意加強；這不是說它有害，只是劑量要適中。</p>':"")+
+    '<h3 class="sub">為甚麼會這樣判斷？</h3><ul class="plain">'+
+    '<li><b>出生季節</b>——你出生於'+seasonPlain+'（節令由'+c.curJie.n+'開始），判斷時會先看當時太冷、太熱還是太乾燥。</li>'+
+    '<li><b>自己的根基</b>——命盤裡有 '+a.roots+' 處支持你自己的根基'+(a.roots?"，代表你不是完全沒有依靠":"，所以更需要外在支援")+'。</li>'+
+    '<li><b>力量比例</b>——支持你的力量約佔整體 '+Math.round(a.ratio*100)+'%，所以判斷為「'+plainLevelShort(a.level)+'」。</li></ul>'+
+    '<p class="note">這是傳統文化提供的參考角度，不是定論。'+
+    (complex?"你的命盤有幾種力量互相牽連的情況，自動判斷未必能完全代替人工取捨，宜視作起點。":"")+
+    (inp.noTime?"你沒有輸入出生時間，知道時間後值得重排一次，結論可能會更準確。":"")+'</p>'+
+    '<details class="fold"><summary>專業詳情：完整推論步驟</summary>'+
+    '<p class="note">日主'+STEMS[c.me]+ELS[c.meEl]+'，初步強弱「'+a.level+'」；喜用五行：'+
+    a.xi.map(function(e){return ELS[e]+"（"+relName(c.meEl,e)+"）";}).join("、")+
+    (a.ji.length?"；較忌："+a.ji.map(function(e){return ELS[e];}).join("、"):"")+'。以下按固定次序逐步推論，並列明每一步的理由。</p>'+
+    '<ol class="chain">'+a.steps.map(function(x){return '<li><h3>'+x.h+'</h3><p>'+x.p+'</p></li>';}).join("")+'</ol>'+
     '<div class="callout"><b>閱讀提示：</b>這是按完整用神程序作出的傳統判定，仍屬參考。'+
     (complex?"此局出現合局、相合或力量懸殊的情況，可能涉及從格、化氣等複雜格局，自動判定未必能盡錄人工批命的取捨，宜視作起點而非定論。":"如命局涉及從格、化氣、專旺等複雜格局，自動判定仍可能與人工取捨不同。")+
     (inp.noTime?"此外，時柱缺席會影響強弱與喜忌，知道出生時間後值得重排一次。":"")+'</div>'+
     (rels.length?'<h3 class="sub">沖合與神煞</h3><p class="sec-sub">所有提示均先對照喜用五行才談吉凶，不會單憑一個星名嚇人。</p><ul class="plain">'+rels.map(function(r){return "<li>"+r+"</li>";}).join("")+"</ul>"
-                :'<h3 class="sub">沖合與神煞</h3><p class="sec-sub">原局未見明顯的六沖、六合、三合或所查神煞。</p>');
+                :'<h3 class="sub">沖合與神煞</h3><p class="sec-sub">原局未見明顯的六沖、六合、三合或所查神煞。</p>')+
+    '</details>';
 
-  /* 格局神煞與警報 */
+  /* 性格標籤與小提示（格局神煞，通俗版） */
   var ss=shenshaHTML(c,a), ws=wealthScore(c,a), alerts=alertScan(c,a,luck,thisYear);
+  var pat=patternOf(c,a);
+  var patName=stripTags((pat[0].match(/<b>(.*?)<\/b>/)||["",pat[0]])[1]).replace(/（[^）]*）/g,"");
+  var shenshaPlain=plainShenshaHits(c,a);
+  var wealthPlainTexts=["你自己的力量和金錢機會較相稱，較能接得住機會",
+    "金錢機會在命盤多處出現，較容易接觸到資源","金錢機會和你的關係較直接",
+    "能透過表達、技能或作品帶來實際成果","有儲藏資源的結構，適合慢慢累積",
+    "走動和轉變較容易帶來機會","金錢所屬的力量正是你需要的"];
+  var wealthHits=ws.map(function(x,i){return x.ok?wealthPlainTexts[i]:null;}).filter(Boolean);
   document.getElementById("s-pattern").innerHTML =
-    '<div class="sec-head"><span class="no">其三</span><h2>格局、神煞與運年提示</h2></div>'+
-    '<p class="sec-sub">神煞本身無吉凶：以下每一項都先對照喜用五行才談作用。刑害破為低權重，不以之定吉凶。</p>'+
-    '<h3 class="sub">格局歸類</h3><ul class="plain">'+patternOf(c,a).map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+
+    '<div class="sec-head"><span class="no">其三</span><h2>性格標籤與小提示</h2></div>'+
+    '<p class="sec-sub">「格局」是命盤的整體類型；「神煞」是傳統的小標籤，例如容易得到幫助、喜歡走動。標籤本身不決定好壞，要看它所屬的力量是否你需要的。</p>'+
+    '<div class="callout"><b>一句話結論：</b>你的整體類型是「'+patName+'」。'+plainPatternNote(patName)+
+    '命盤裡最突出的力量是'+ELS[elOrder[0]]+'，代表'+plainRel(c.meEl,elOrder[0])+'。</div>'+
+    '<h3 class="sub">你的傳統小標籤</h3>'+
+    (shenshaPlain.length?'<ul class="plain">'+shenshaPlain.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>"
+                         :'<p class="sec-sub">主要標籤未見落入你的命盤。</p>')+
+    '<p class="note">有些名稱聽起來較古老甚至嚇人，其實只是傳統標籤，不必被名稱嚇倒；完整名單和查法在下面「專業詳情」。</p>'+
+    '<h3 class="sub">金錢與資源的結構</h3>'+
+    '<p class="sec-sub">七個傳統檢查項目中，你具備 '+ws.filter(function(x){return x.ok;}).length+' 項。這只描述命盤結構，不預測收入，也不是投資建議。</p>'+
+    (wealthHits.length?'<ul class="plain">'+wealthHits.map(function(x){return "<li>"+x+"。</li>";}).join("")+"</ul>"
+                       :'<p class="sec-sub">未見特別突出的金錢結構，代表傳統上較適合靠穩定工作和儲蓄慢慢累積。</p>')+
+    '<h3 class="sub">之後要留意甚麼？</h3>'+
+    '<p class="plain-lead">'+(alerts.length?
+      "未來十年和各個人生階段裡，共找到 "+alerts.length+" 個傳統提示，多數是提醒某些年份變化較多、說話和金錢往來宜留餘地。它們不是災禍預言；想看是哪幾年，可以展開下面「專業詳情」。"
+      :"未來十年和各個人生階段，未見需要特別留意的傳統組合。")+'</p>'+
+    '<details class="fold"><summary>專業詳情：格局、神煞查表與運年掃描</summary>'+
+    '<p class="note">神煞本身無吉凶：以下每一項都先對照喜用五行才談作用。刑害破為低權重，不以之定吉凶。</p>'+
+    '<h3 class="sub">格局歸類</h3><ul class="plain">'+pat.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+
     '<h3 class="sub">財星結構（軟性標籤）</h3><p class="sec-sub">七項中具備 '+ws.filter(function(x){return x.ok;}).length+' 項。只描述命盤結構，不預測收入，不作投資建議。</p>'+
     '<ul class="plain">'+ws.map(function(x){return "<li>"+(x.ok?"<b>具備</b>——":"未見——")+x.t+"</li>";}).join("")+'</ul>'+
     '<h3 class="sub">原局神煞</h3>'+(ss.hits.length?'<ul class="plain">'+ss.hits.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>":'<p class="sec-sub">所查神煞未見落入原局。</p>')+
     '<details class="fold"><summary>神煞完整查表落點</summary>'+ss.table+'<p class="note">學堂表原書干支混排、官符口訣殘缺，未入；天德、月德、太極、三奇與特殊日已在原局掃描中檢查。</p></details>'+
     '<h3 class="sub">大運流年掃描</h3><p class="sec-sub">傷官見官、梟印奪食、沖提綱、沖祿、伏吟反吟、合走喜用、三合湊成與劫刃相連；全部為條件式提示，並已以強弱喜忌修正。</p>'+
     (alerts.length?'<ul class="plain">'+alerts.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>":'<p class="sec-sub">未來十年與各步大運未觸及所查組合。</p>')+
-    '<p class="note">判斷有無解救要看下一個大運有無喜用五行；單一年份的組合不作災禍斷語。</p>';
+    '<p class="note">判斷有無解救要看下一個大運有無喜用五行；單一年份的組合不作災禍斷語。</p></details>';
 
-
-  /* 大運流年 */
+  /* 人生階段與未來十年（大運流年，通俗版） */
   var ageNow=thisYear-birthYear;
+  var nowLuck=null;
+  luck.list.forEach(function(L){ if(ageNow>=L.age&&ageNow<L.age+10) nowLuck=L; });
   var luckHTML=luck.list.map(function(L){
     var tone=toneOf(c,a,L.s,L.b), isNow=ageNow>=L.age&&ageNow<L.age+10;
-    return '<div class="cell'+(isNow?" now":"")+'"><div class="age">約 '+Math.floor(L.age)+'–'+Math.floor(L.age+9)+' 歲 · '+(birthYear+Math.floor(L.age))+' 年起'+(isNow?" · 現行":"")+'</div>'+
-      '<div class="gz">'+gzHTML(L.s,L.b)+'</div><div class="d">'+tenGod(c.me,L.s)+' / '+tenGod(c.me,HIDDEN[L.b][0])+'</div>'+
-      '<span class="pill '+tone.cls+'">'+tone.t+'</span></div>';
+    return '<div class="cell'+(isNow?" now":"")+'"><div class="age">約 '+Math.floor(L.age)+'–'+Math.floor(L.age+9)+' 歲 · '+(birthYear+Math.floor(L.age))+' 年起'+(isNow?" · 現在":"")+'</div>'+
+      '<div class="gz">'+gzHTML(L.s,L.b)+'</div>'+
+      '<span class="pill '+tone.cls+'">'+plainTone(tone)+'</span></div>';
   }).join("");
-  var years="";
+  var years="", yearsPro="";
   for(var yy=thisYear;yy<thisYear+10;yy++){
     var s=mod(yy-4,10), b=mod(yy-4,12), tone2=toneOf(c,a,s,b);
-    years+='<div class="cell'+(yy===thisYear?" now":"")+'"><div class="age">'+yy+' 年</div><div class="gz">'+gzHTML(s,b)+'</div>'+
-      '<div class="d">'+tenGod(c.me,s)+'</div><span class="pill '+tone2.cls+'">'+tone2.t+'</span></div>';
+    years+='<div class="cell'+(yy===thisYear?" now":"")+'"><div class="age">'+yy+' 年'+(yy===thisYear?" · 今年":"")+'</div><div class="gz">'+gzHTML(s,b)+'</div>'+
+      '<span class="pill '+tone2.cls+'">'+plainTone(tone2)+'</span></div>';
+    yearsPro+="<li><b>"+yy+" 年 "+STEMS[s]+BRANCHES[b]+"</b>——"+tenGod(c.me,s)+"，"+tone2.t+"。</li>";
   }
+  var luckPro=luck.list.map(function(L){
+    var tone=toneOf(c,a,L.s,L.b);
+    return "<li><b>約 "+Math.floor(L.age)+"–"+Math.floor(L.age+9)+" 歲 "+STEMS[L.s]+BRANCHES[L.b]+"</b>——"+
+      tenGod(c.me,L.s)+" / "+tenGod(c.me,HIDDEN[L.b][0])+"，"+tone.t+"。</li>";
+  }).join("");
+  var nowText=nowLuck?
+    "你現在正處於約 "+Math.floor(nowLuck.age)+"–"+Math.floor(nowLuck.age+9)+" 歲的階段（"+STEMS[nowLuck.s]+BRANCHES[nowLuck.b]+"），傳統上屬於「"+plainTone(toneOf(c,a,nowLuck.s,nowLuck.b))+"」的十年。"
+    :(ageNow<luck.list[0].age?"你尚未進入第一個十年階段。":"你目前的歲數不在以下列出的階段範圍之內。");
   document.getElementById("s-luck").innerHTML =
-    '<div class="sec-head"><span class="no">其四</span><h2>大運與流年</h2></div>'+
-    '<p class="sec-sub">年干屬'+(c.pillars[0].s%2===0?"陽":"陰")+"、"+(inp.gender==="f"?"女命":"男命")+"，大運"+(luck.forward?"順行":"逆行")+
-    "；由出生至"+(luck.forward?"下一個":"上一個")+"節令（"+luck.target.n+"）約 "+luck.days.toFixed(1)+" 天，按三天折一年，約 <b>"+fmtAge(luck.startAge)+"</b> 起運，每步十年。大運前五年重天干、後五年重地支（天干影響有說可達七年，宜兼看）。標籤只表示該運干支五行與喜用的關係，並非吉凶斷語。</p>"+
+    '<div class="sec-head"><span class="no">其四</span><h2>人生階段與未來十年</h2></div>'+
+    '<p class="sec-sub">「大運」是每十年一個人生階段，定下大方向；「流年」是每一年的影響，像當年的天氣。卡上的兩個字只是該階段的傳統名稱，不用背誦。</p>'+
+    '<div class="callout"><b>一句話結論：</b>你約'+fmtAge(luck.startAge)+'開始第一個十年階段。'+nowText+'</div>'+
+    '<p class="plain-lead">標籤怎樣看：<b>較順手</b>是該階段的力量和你需要的較配合；<b>宜放慢</b>是較不配合，適合穩守和留餘地，不是壞運的斷語；<b>平穩</b>是兩邊都有，按計劃行事便可。</p>'+
     '<div class="luck">'+luckHTML+'</div>'+
-    '<h3 class="sub">未來十年流年</h3><p class="sec-sub">流年以立春換年；大運定十年的基調，流年只是當年的觸發，宜兩者合看。</p>'+
-    '<div class="luck years">'+years+'</div>';
+    '<h3 class="sub">未來十年，每一年怎樣</h3><p class="sec-sub">每一年以立春為新一年的開始。十年階段定大方向，單一年只是當年的變化，兩者一起看會較準確。</p>'+
+    '<div class="luck years">'+years+'</div>'+
+    '<details class="fold"><summary>專業詳情：起運計算與十神</summary>'+
+    '<p class="note">年干屬'+(c.pillars[0].s%2===0?"陽":"陰")+"、"+(inp.gender==="f"?"女命":"男命")+"，大運"+(luck.forward?"順行":"逆行")+
+    "；由出生至"+(luck.forward?"下一個":"上一個")+"節令（"+luck.target.n+"）約 "+luck.days.toFixed(1)+" 天，按三天折一年，約 <b>"+fmtAge(luck.startAge)+"</b> 起運，每步十年。大運前五年重天干、後五年重地支（天干影響有說可達七年，宜兼看）。標籤只表示該運干支五行與喜用的關係，並非吉凶斷語。流年以立春換年；大運定十年的基調，流年只是當年的觸發，宜兩者合看。</p>"+
+    '<h3 class="sub">各步大運</h3><ul class="plain">'+luckPro+'</ul>'+
+    '<h3 class="sub">未來十年流年</h3><ul class="plain">'+yearsPro+'</ul></details>';
 
   /* 今日 */
   var td=new Date();
@@ -1559,14 +1714,14 @@ function previewItem(no,title,text,extra){
 function emptyPageHTML(view){
   var cta='<button class="btn-fortune" type="button" data-go-home>前往首頁排盤</button>';
   if(view==="chart"){
-    return '<div class="page-head"><h2 class="gold-title">命盤</h2><p>四柱與用神分析</p></div>'+
+    return '<div class="page-head"><h2 class="gold-title">命盤</h2><p>先講結論，再看詳情</p></div>'+
       '<p class="page-note">這一頁已經備好，只欠你的出生資料。<b>在首頁輸入出生日期與時間並按「排盤」</b>，以下四部分便會即時按你的八字顯示。</p>'+
       '<div class="preview-list">'+
-      previewItem("其一","四柱排盤","年柱、月柱、日柱、時柱的實際干支，連同每柱藏干、十神與五行分佈。",
+      previewItem("其一","你的出生密碼","出生年、月、日、時四組字，用日常說話說明每一組代表甚麼，以及五種力量有多少。",
         '<div class="preview-pillars" aria-hidden="true"><div><span>年柱</span><b>—</b></div><div><span>月柱</span><b>—</b></div><div><span>日柱</span><b>—</b></div><div><span>時柱</span><b>—</b></div></div>')+
-      previewItem("其二","喜用神分析","逐步說明月令溫度與調候、日主強弱、逐月逐時矩陣查表，以及喜用與忌神的理由，不只給結論。")+
-      previewItem("其三","格局神煞","命局格局、神煞查表與合化提示，並說明吉凶須相對用神才成立。")+
-      previewItem("其四","大運流年","起運歲數、每步大運與未來十年流年，連同運年需要注意的組合。")+
+      previewItem("其二","你最需要甚麼","先講你自己是甚麼狀態、甚麼最能幫助你；完整計算步驟收在「專業詳情」裡，想看才展開。")+
+      previewItem("其三","性格標籤與小提示","你的整體類型和傳統小標籤，用白話說明意思，不會只列一堆專業名詞。")+
+      previewItem("其四","人生階段與未來十年","每十年一個階段是較順手、平穩還是宜放慢，以及未來每一年的情況。")+
       '</div>'+cta;
   }
   if(view==="fortune"){
@@ -1675,24 +1830,21 @@ import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from "h
 const firebaseConfig={apiKey:"AIzaSyDTTj4AexZsXAEUqPwYmH5QNllFcxCtO6I",authDomain:"bazi-app-f769a.firebaseapp.com",projectId:"bazi-app-f769a",storageBucket:"bazi-app-f769a.firebasestorage.app",messagingSenderId:"678631059858",appId:"1:678631059858:web:18ef94cd088b9cb826d14b"};
 const statusEl=document.getElementById('auth-status'),loginBtn=document.getElementById('auth-login'),logoutBtn=document.getElementById('auth-logout'),deleteBtn=document.getElementById('auth-delete');
 let auth,db,user=null,saveTimer=null,loading=false;
-try{
-  const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
-  getRedirectResult(auth).catch(()=>{});
-}catch(e){ statusEl.textContent='登入暫時不可用'; loginBtn.disabled=true; }
+try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);getRedirectResult(auth).catch(()=>{});}catch(e){statusEl.textContent='登入暫時不可用';loginBtn.disabled=true;}
 const fields=['date','time','gender','place','tz','zi'];
 function collect(){const d={};fields.forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.value;});d.notime=document.getElementById('notime').checked;d.habits=[...document.querySelectorAll('.habit[aria-pressed="true"] b')].map(b=>b.textContent);return d;}
-async function save(){ if(!user||loading)return; try{await setDoc(doc(db,'users',user.uid),{...collect(),updatedAt:serverTimestamp()},{merge:true});statusEl.textContent=(user.displayName||user.email)+' · 已保存';}catch(e){statusEl.textContent='保存失敗，請稍後再試';} }
+async function save(){if(!user||loading)return;try{await setDoc(doc(db,'users',user.uid),{...collect(),updatedAt:serverTimestamp()},{merge:true});statusEl.textContent=(user.displayName||user.email)+' · 已保存';}catch(e){statusEl.textContent='保存失敗，請稍後再試';}}
 function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,800);}
-async function load(){ if(!user)return; loading=true; try{const snap=await getDoc(doc(db,'users',user.uid)); if(snap.exists()){const d=snap.data();fields.forEach(id=>{const el=document.getElementById(id);if(el&&d[id]!=null)el.value=d[id];});const nt=document.getElementById('notime');nt.checked=!!d.notime;document.getElementById('time').disabled=nt.checked; if(d.date){document.getElementById('form').requestSubmit(); setTimeout(()=>{if(Array.isArray(d.habits))document.querySelectorAll('.habit').forEach(b=>{const t=b.querySelector('b')?.textContent;const on=d.habits.includes(t);b.setAttribute('aria-pressed',String(on));const box=b.querySelector('.box');if(box)box.textContent=on?'✓':'';});},300);} statusEl.textContent=(user.displayName||user.email)+' · 已載入';}}catch(e){statusEl.textContent='載入失敗';} loading=false; }
+async function load(){if(!user)return;loading=true;try{const snap=await getDoc(doc(db,'users',user.uid));if(snap.exists()){const d=snap.data();fields.forEach(id=>{const el=document.getElementById(id);if(el&&d[id]!=null)el.value=d[id];});const nt=document.getElementById('notime');nt.checked=!!d.notime;document.getElementById('time').disabled=nt.checked;if(d.date){document.getElementById('form').requestSubmit();setTimeout(()=>{if(Array.isArray(d.habits))document.querySelectorAll('.habit').forEach(b=>{const t=b.querySelector('b')?.textContent;const on=d.habits.includes(t);b.setAttribute('aria-pressed',String(on));const box=b.querySelector('.box');if(box)box.textContent=on?'✓':'';});},300);}statusEl.textContent=(user.displayName||user.email)+' · 已載入';}}catch(e){statusEl.textContent='載入失敗';}loading=false;}
 if(auth){
-  onAuthStateChanged(auth,async u=>{user=u;loginBtn.hidden=!!u;logoutBtn.hidden=!u;deleteBtn.hidden=!u;statusEl.textContent=u?(u.displayName||u.email):'未登入';if(u)await load();});
-  loginBtn.addEventListener('click',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(_){statusEl.textContent='登入失敗，請再試';}}});
-  logoutBtn.addEventListener('click',()=>signOut(auth));
-  deleteBtn.addEventListener('click',async()=>{if(user&&confirm('確定刪除雲端保存的資料？')){await deleteDoc(doc(db,'users',user.uid));statusEl.textContent='雲端資料已刪除';}});
-  document.addEventListener('change',e=>{if(fields.includes(e.target.id)||e.target.id==='notime')queueSave();});
-  document.addEventListener('click',e=>{if(e.target.closest('.habit'))setTimeout(queueSave,50);});
-  document.getElementById('form').addEventListener('submit',()=>setTimeout(queueSave,100));
-  const priv=document.querySelector('.privacy'); if(priv)priv.textContent='未登入時，所有計算均在本機瀏覽器內完成，出生資料不會上傳。登入 Google 後，出生資料與習慣標記會保存於雲端，只有你的帳戶可以讀寫，並可隨時刪除。';
+onAuthStateChanged(auth,async u=>{user=u;loginBtn.hidden=!!u;logoutBtn.hidden=!u;deleteBtn.hidden=!u;statusEl.textContent=u?(u.displayName||u.email):'未登入';if(u)await load();});
+loginBtn.addEventListener('click',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(_){statusEl.textContent='登入失敗，請再試';}}});
+logoutBtn.addEventListener('click',()=>signOut(auth));
+deleteBtn.addEventListener('click',async()=>{if(user&&confirm('確定刪除雲端保存的資料？')){await deleteDoc(doc(db,'users',user.uid));statusEl.textContent='雲端資料已刪除';}});
+document.addEventListener('change',e=>{if(fields.includes(e.target.id)||e.target.id==='notime')queueSave();});
+document.addEventListener('click',e=>{if(e.target.closest('.habit'))setTimeout(queueSave,50);});
+document.getElementById('form').addEventListener('submit',()=>setTimeout(queueSave,100));
+const priv=document.querySelector('.privacy');if(priv)priv.textContent='未登入時，所有計算均在本機瀏覽器內完成，出生資料不會上傳。登入 Google 後，出生資料與習慣標記會保存於雲端，只有你的帳戶可以讀寫，並可隨時刪除。';
 }
 </script>
 </body>
