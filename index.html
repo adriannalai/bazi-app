@@ -355,6 +355,31 @@
   .plain-lead{color:var(--muted);font-size:14.5px;line-height:1.8;margin-top:16px}
   .plain-lead b{color:#FFD166;font-weight:700}
   details.fold > .note:first-of-type{margin-top:12px}
+
+  .fortune-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin:8px 0 8px;
+    background:rgba(11,15,26,.62);border:1px solid rgba(143,162,255,.22);border-radius:999px;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .fortune-tabs button{border:0;background:none;color:var(--muted);font:inherit;font-family:var(--serif);
+    font-size:17px;font-weight:700;letter-spacing:.18em;text-indent:.18em;min-height:48px;border-radius:999px;cursor:pointer}
+  .fortune-tabs button[aria-selected="true"]{color:#fff;background:linear-gradient(90deg,#4F7CF0,#7C6CF0 60%,#8B5CF6);box-shadow:0 8px 24px rgba(124,108,240,.30)}
+  .fortune-pane[hidden]{display:none}
+  .year-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .year-chips button{background:rgba(18,24,41,.82);border:1px solid rgba(143,162,255,.28);color:var(--muted);
+    font:inherit;font-size:14.5px;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer}
+  .year-chips button b{font-family:var(--serif);font-weight:700}
+  .year-chips button[aria-pressed="true"]{color:#10162E;background:linear-gradient(180deg,#FFE3A3,#FFD166);border-color:rgba(255,209,102,.7);font-weight:700}
+  .year-summary{margin-top:20px;background:linear-gradient(160deg,rgba(26,33,64,.82),rgba(18,24,41,.9));
+    border:1px solid rgba(255,209,102,.28);border-radius:16px;padding:24px}
+  .year-summary .gz-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .year-summary .gz{font-family:var(--serif);font-size:42px;font-weight:900;line-height:1.2}
+  .year-summary p{color:var(--muted);font-size:14.5px;line-height:1.85;margin-top:12px}
+  .year-summary p b{color:#FFD166;font-weight:700}
+  .month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .month-cell{background:rgba(11,15,26,.58);border:1px solid rgba(143,162,255,.12);border-radius:14px;padding:12px 8px;text-align:center}
+  .month-cell .m{font-size:12.5px;color:var(--faint);line-height:1.5}
+  .month-cell .gz{font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.35}
+  .month-cell .pill{margin-top:4px}
+  @media(max-width:380px){.month-grid{grid-template-columns:repeat(2,1fr)}.fortune-tabs button{font-size:15.5px;letter-spacing:.1em;text-indent:.1em}}
   @media(max-width:380px){.hero h1{font-size:42px}.page-head h2{font-size:36px}.fortune-grid{gap:8px}.fortune-card{padding:16px 12px}.wheel-label{min-width:66px;padding:6px 8px}.wheel-label b{font-size:16px}}
 </style>
 </head>
@@ -1575,7 +1600,91 @@ function render(c){
       '<div class="stars" aria-label="'+score+' 分">'+starsHTML(score)+'<span class="score">'+score+'</span></div>'+
       '<p>'+tip+'</p></div>';
   }).join("");
-  document.getElementById("s-today").innerHTML =
+
+  /* 流年運勢：該年干支（立春換年）對照日主與喜用神，通俗書面語，娛樂參考 */
+  var GOD_THEME={
+    "比肩":"自己作主和與同輩合作","劫財":"團隊、競爭和資源分配",
+    "食神":"表達、創作和享受生活","傷官":"新想法、改變舊做法和說話方式",
+    "正財":"實際工作、預算和穩定累積","偏財":"新機會、人際往來和流動的資源",
+    "正官":"責任、規則和正式事務","七殺":"挑戰、壓力和需要果斷處理的事情",
+    "正印":"學習、休息和身邊人的支援","偏印":"沉澱、研究和轉換思路"
+  };
+  function periodScore(pEls,branch,toneCls,els){
+    var sc=64+(toneCls==="good"?8:toneCls==="warn"?-6:0);
+    els.forEach(function(e,i){
+      var w=i===0?1:0.6, xi=a.xi.indexOf(e)>=0, ji=a.ji.indexOf(e)>=0;
+      if(pEls[0]===e) sc+=(xi?10:ji?-4:5)*w;
+      if(pEls[1]===e) sc+=(xi?8:ji?-3:4)*w;
+      sc+=(xi?4:ji?-3:0)*w;
+      if(mod(pEls[0]+1,5)===e) sc+=3*w;
+      if(mod(pEls[0]+2,5)===e) sc-=3*w;
+    });
+    HIDDEN[branch].forEach(function(h){ if(els.indexOf(stemEl(h))>=0) sc+=2; });
+    return Math.max(48,Math.min(92,Math.round(sc)));
+  }
+  var yearCats=[
+    {t:"事業",els:[mod(c.meEl+3,5),mod(c.meEl+1,5)],tips:[
+      "這一年工作的力量和你需要的較配合，傳統上較適合主動爭取、推進重要的計劃，並把成果讓人看見。機會仍要靠自己準備和行動，不是坐著便會出現。",
+      "這一年工作節奏大致平穩，適合按計劃一步一步做，先定好最重要的兩三件事，再處理日常瑣事，不必急於大改方向。",
+      "這一年工作宜穩守多於冒進，預留緩衝時間，重要決定多核對一次；這不是說不能轉變，而是轉變之前先想清楚後路。"]},
+    {t:"感情",els:[BRANCH_EL[c.pillars[2].b],c.meEl],tips:[
+      "這一年較容易與人連結，適合多花時間陪伴重要的人，也適合認識新朋友。關係好不好，始終看彼此怎樣溝通和相處，這裡不作婚姻或分合的斷言。",
+      "這一年人際節奏平穩，以平常心相處便可。忙碌的時候記得留一點時間給身邊的人，簡單的關心已經很有用。",
+      "這一年容易因為忙碌或疲倦而說話急了，討論敏感話題之前先休息，聆聽多一點、爭辯少一點；這只是相處提醒，不是感情吉凶的斷言。"]},
+    {t:"財運",els:[mod(c.meEl+2,5),mod(c.meEl+1,5)],tips:[
+      "這一年理財思路傳統上較清晰，適合整理預算、定下儲蓄目標，並認真評估新的收入機會。指數只供娛樂參考，並非投資建議，也不保證有收益。",
+      "這一年金錢往來宜按原定預算行事，收入和支出都記下來，大額支出先想清楚是否真正需要。這不是投資建議。",
+      "這一年宜避免衝動消費、輕率借貸和替人作擔保，重要支出可以放慢決定。這是謹慎提醒，不是說一定會破財，也不是投資建議。"]},
+    {t:"健康",els:[mod(c.meEl-1,5),c.meEl],tips:[
+      "這一年身心節奏傳統上較平穩，適合建立適量運動和早睡的習慣，把好狀態維持下去。指數並非醫療判斷，身體不適仍應求醫。",
+      "這一年注意作息和飲食均衡，工作之間記得休息，不要長期透支。指數並非醫療判斷，有不適請按需要求醫。",
+      "這一年較容易感到疲倦，宜主動減輕負擔、多加休息和安排檢查。指數並非醫療判斷，不要因為運勢說法而延誤求醫。"]}
+  ];
+  var FLOW_MONTHS=[["立春後","約 2 月"],["驚蟄後","約 3 月"],["清明後","約 4 月"],["立夏後","約 5 月"],
+    ["芒種後","約 6 月"],["小暑後","約 7 月"],["立秋後","約 8 月"],["白露後","約 9 月"],
+    ["寒露後","約 10 月"],["立冬後","約 11 月"],["大雪後","約 12 月"],["小寒後","約 1 月"]];
+  function yearHTML(yy){
+    var ys=mod(yy-4,10), yb=mod(yy-4,12), tone=toneOf(c,a,ys,yb);
+    var god=tenGod(c.me,ys), yEls=[stemEl(ys),BRANCH_EL[yb]];
+    var age=yy-birthYear, L=null;
+    luck.list.forEach(function(x){ if(age>=x.age&&age<x.age+10) L=x; });
+    var toneLine=tone.cls==="good"
+      ? "這一年的力量和你最需要的較配合，傳統上屬於較順手的一年，適合主動推進重要的事。"
+      : tone.cls==="warn"
+      ? "這一年的力量較偏向你不宜再加太多的一邊，傳統上宜放慢、穩守和留有餘地；這不是壞運的斷語，只是節奏上的提醒。"
+      : "這一年的力量兩邊都有，屬於平穩的一年，按原定計劃行事，重要的事分段完成便可。";
+    var cards=yearCats.map(function(cat){
+      var score=periodScore(yEls,yb,tone.cls,cat.els), tip=cat.tips[score>=75?0:score>=62?1:2];
+      return '<div class="fortune-card"><h3>'+cat.t+'</h3>'+
+        '<div class="stars" aria-label="'+score+' 分">'+starsHTML(score)+'<span class="score">'+score+'</span></div>'+
+        '<p>'+tip+'</p></div>';
+    }).join("");
+    var months=[], goodM=[], warnM=[];
+    for(var i=0;i<12;i++){
+      var mb=mod(2+i,12), ms=mod((ys%5)*2+2+i,10), mt=toneOf(c,a,ms,mb);
+      var label=FLOW_MONTHS[i][0]+'（'+FLOW_MONTHS[i][1]+'）';
+      if(mt.cls==="good") goodM.push(label);
+      if(mt.cls==="warn") warnM.push(label);
+      months.push('<div class="month-cell"><div class="m">'+FLOW_MONTHS[i][0]+'<br>'+FLOW_MONTHS[i][1]+'</div>'+
+        '<div class="gz">'+gzHTML(ms,mb)+'</div><span class="pill '+mt.cls+'">'+plainTone(mt)+'</span></div>');
+    }
+    return '<div class="year-summary"><div class="gz-line"><span class="gz">'+gzHTML(ys,yb)+'</span>'+
+      '<span class="pill '+tone.cls+'">'+plainTone(tone)+'</span>'+
+      '<span style="color:var(--muted);font-size:13.5px">'+yy+' 年 · 生肖'+ZODIAC[yb]+' · 立春起計</span></div>'+
+      '<p><b>全年主題：'+GOD_THEME[god]+'。</b>這一年的天干'+STEMS[ys]+'對你（日主'+STEMS[c.me]+'，即代表你自己的字）而言，傳統名稱是「'+god+'」，意思是這一年較容易圍繞上述主題發生事情。'+toneLine+'</p>'+
+      (L?'<p>這一年你約 '+age+' 歲，正處於約 '+Math.floor(L.age)+'–'+Math.floor(L.age+9)+' 歲的十年階段（'+STEMS[L.s]+BRANCHES[L.b]+'，'+plainTone(toneOf(c,a,L.s,L.b))+'）。十年階段定大方向，單一年只是當年的變化，兩者一起看會較準確。</p>':"")+
+      '</div>'+
+      '<div class="fortune-grid">'+cards+'</div>'+
+      '<div class="year-summary"><h3 class="sub" style="margin-top:0;color:#FFD166">全年重點月份</h3>'+
+      '<p>'+(goodM.length?'<b>較順手的月份：</b>'+goodM.join("、")+'。傳統上較適合安排重要的工作、會面和計劃。':"這一年未見特別順手的月份，重要的事按自己的準備程度安排便可，不必等待所謂好日子。")+'</p>'+
+      '<p>'+(warnM.length?'<b>宜放慢的月份：</b>'+warnM.join("、")+'。這些月份預留多一點緩衝，重要決定多核對一次，並非諸事不宜。':"這一年未見需要特別放慢的月份，保持平常節奏便可。")+'</p>'+
+      '<p>月份以節令劃分（例如立春後才算新一年的第一個月），所以和西曆月份有少許出入，下面的「約幾月」只是方便對照。</p>'+
+      '<div class="month-grid">'+months.join("")+'</div></div>'+
+      '<p class="note" style="text-align:center">流年指數由該年干支的五行對照你的日主與喜用神推算，屬傳統文化娛樂參考，並非投資、醫療、婚姻或人生決定的斷言；重大決定請諮詢相關專業人士。</p>';
+  }
+  var yearOptions=[];
+  for(var _yy=_by;_yy<_by+5;_yy++) yearOptions.push(_yy);
+  var dailyPaneHTML =
     '<div class="page-head"><h2 class="gold-title">每日運勢</h2><p>今日八字指數</p>'+
     '<p class="day-line">'+td.getFullYear()+" 年 "+(td.getMonth()+1)+" 月 "+td.getDate()+' 日 · '+STEMS[ts]+BRANCHES[tb]+'日（'+ELS[stemEl(ts)]+" / "+ELS[BRANCH_EL[tb]]+"，對你為"+tGod+'）· '+tone3.t+'</p></div>'+
     '<div class="fortune-grid">'+fortuneHTML+'</div>'+
@@ -1587,6 +1696,37 @@ function render(c){
     '<span class="pill '+tone3.cls+'">'+tone3.t+'</span></div>'+
     '<div><p>'+toneText+'</p><p>今日天干'+STEMS[ts]+'對你的日主'+STEMS[c.me]+'而言是「'+tGod+'」，可借這個角度安排一天的重點；這只是傳統分類提供的反思框架，實際吉凶仍取決於自己的行動。</p><p>目前流月為'+flowMonth+'；大運定基調、流年觸發、流月細分旺衰，宜合看而不單看一日。</p>'+
     '<div class="yiji"><div class="yi"><h4>宜</h4>'+act[0]+'</div><div class="ji"><h4>宜緩</h4>'+act[1]+'</div></div></div></div></div>';
+  document.getElementById("s-today").innerHTML =
+    '<div class="fortune-tabs" role="tablist" aria-label="運勢類別">'+
+    '<button type="button" role="tab" data-fortune-tab="daily" aria-selected="true">每日運勢</button>'+
+    '<button type="button" role="tab" data-fortune-tab="year" aria-selected="false">流年運勢</button></div>'+
+    '<div class="fortune-pane" id="pane-daily">'+dailyPaneHTML+'</div>'+
+    '<div class="fortune-pane" id="pane-year" hidden>'+
+    '<div class="page-head"><h2 class="gold-title">流年運勢</h2><p>一整年的天氣</p>'+
+    '<p class="day-line">「流年」就是每一年的影響，以立春為新一年的開始。點按年份，可以看今年和未來幾年。</p></div>'+
+    '<div class="year-chips" id="year-chips">'+yearOptions.map(function(yy,i){
+      return '<button type="button" data-year="'+yy+'" aria-pressed="'+(i===0)+'"><b>'+yy+'</b> '+STEMS[mod(yy-4,10)]+BRANCHES[mod(yy-4,12)]+(i===0?" · 今年":i===1?" · 明年":"")+'</button>';
+    }).join("")+'</div><div id="year-body"></div></div>';
+  document.getElementById("year-body").innerHTML=yearHTML(_by);
+  Array.prototype.forEach.call(document.querySelectorAll("#s-today [data-fortune-tab]"),function(btn){
+    btn.addEventListener("click",function(){
+      var tab=btn.getAttribute("data-fortune-tab");
+      Array.prototype.forEach.call(document.querySelectorAll("#s-today [data-fortune-tab]"),function(b){
+        b.setAttribute("aria-selected",String(b===btn));
+      });
+      document.getElementById("pane-daily").hidden=tab!=="daily";
+      document.getElementById("pane-year").hidden=tab!=="year";
+      window.scrollTo(0,0);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#year-chips button"),function(btn){
+    btn.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#year-chips button"),function(b){
+        b.setAttribute("aria-pressed",String(b===btn));
+      });
+      document.getElementById("year-body").innerHTML=yearHTML(Number(btn.getAttribute("data-year")));
+    });
+  });
   document.getElementById("today-more").addEventListener("click",function(){
     var d=document.getElementById("today-detail"), open=d.hidden;
     d.hidden=!open;
@@ -1725,14 +1865,25 @@ function emptyPageHTML(view){
       '</div>'+cta;
   }
   if(view==="fortune"){
-    var cats=[["事業","今日工作節奏與處事重點。"],["感情","今日人際與情緒節奏。"],["財運","今日預算與消費提醒，並非投資建議。"],["健康","今日作息與身心提醒，並非醫療判斷。"]];
-    return '<div class="page-head"><h2 class="gold-title">每日運勢</h2><p>今日八字指數</p></div>'+
-      '<p class="page-note">指數須以今日干支對照你的日主與喜用神推算。<b>在首頁排盤後</b>，以下四張卡便會顯示今日星級、分數與詳細解讀。</p>'+
-      '<div class="fortune-grid">'+cats.map(function(c){
+    function previewCards(cats){
+      return '<div class="fortune-grid">'+cats.map(function(c){
         return '<div class="fortune-card"><h3>'+c[0]+'</h3>'+
           '<div class="stars"><span class="off" aria-hidden="true">★★★★★</span><span class="score">—</span></div>'+
           '<p>'+c[1]+'排盤後在此顯示。</p></div>';
-      }).join("")+'</div>'+cta;
+      }).join("")+'</div>';
+    }
+    return '<div class="fortune-tabs" role="tablist" aria-label="運勢類別">'+
+      '<button type="button" role="tab" data-fortune-tab="daily" aria-selected="true">每日運勢</button>'+
+      '<button type="button" role="tab" data-fortune-tab="year" aria-selected="false">流年運勢</button></div>'+
+      '<div class="fortune-pane" data-fortune-pane="daily">'+
+      '<div class="page-head"><h2 class="gold-title">每日運勢</h2><p>今日八字指數</p></div>'+
+      '<p class="page-note">指數須以今日干支對照你的日主與喜用神推算。<b>在首頁排盤後</b>，以下四張卡便會顯示今日星級、分數與詳細解讀。</p>'+
+      previewCards([["事業","今日工作節奏與處事重點。"],["感情","今日人際與情緒節奏。"],["財運","今日預算與消費提醒，並非投資建議。"],["健康","今日作息與身心提醒，並非醫療判斷。"]])+'</div>'+
+      '<div class="fortune-pane" data-fortune-pane="year" hidden>'+
+      '<div class="page-head"><h2 class="gold-title">流年運勢</h2><p>一整年的天氣</p></div>'+
+      '<p class="page-note">「流年」就是每一年的影響，以立春為新一年的開始。指數須以該年干支對照你的日主與喜用神推算。<b>在首頁排盤後</b>，可以切換今年和未來幾年，看全年主題、四方面指數和重點月份。</p>'+
+      previewCards([["事業","這一年工作的節奏與重點。"],["感情","這一年人際與相處提醒，不作婚姻斷言。"],["財運","這一年預算與消費提醒，並非投資建議。"],["健康","這一年作息與身心提醒，並非醫療判斷。"]])+
+      '<p class="note" style="text-align:center">屬傳統文化娛樂參考，並非投資、醫療、婚姻或人生決定的斷言。</p></div>'+cta;
   }
   return '<div class="page-head"><h2 class="gold-title">我的</h2><p>日常習慣與生活參考</p></div>'+
     '<p class="page-note"><b>在首頁排盤後</b>，這一頁會按你的喜用五行編排以下內容。</p>'+
@@ -1768,7 +1919,19 @@ function goToInput(){
   document.getElementById("s-input").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.getElementById("empty-state").addEventListener("click",function(e){
-  if(e.target.closest && e.target.closest("[data-go-home]")) goToInput();
+  if(!e.target.closest) return;
+  var tabBtn=e.target.closest("[data-fortune-tab]");
+  if(tabBtn){
+    var root=document.getElementById("empty-state"), tab=tabBtn.getAttribute("data-fortune-tab");
+    Array.prototype.forEach.call(root.querySelectorAll("[data-fortune-tab]"),function(b){
+      b.setAttribute("aria-selected",String(b===tabBtn));
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-fortune-pane]"),function(pn){
+      pn.hidden=pn.getAttribute("data-fortune-pane")!==tab;
+    });
+    return;
+  }
+  if(e.target.closest("[data-go-home]")) goToInput();
 });
 document.getElementById("hero-start").addEventListener("click",goToInput);
 Array.prototype.forEach.call(document.querySelectorAll("#chips a"),function(a){
