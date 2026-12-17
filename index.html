@@ -3288,5 +3288,10 @@ body:not(.home-view) #s-today .daily-quote{overflow:hidden;border-color:rgba(220
 
 </style>
 
+<script>
+(function(){['c1-date','c2-date'].forEach(function(id){var d=document.getElementById(id);if(!d||document.getElementById(id+'-text'))return;var t=document.createElement('input');t.type='text';t.id=id+'-text';t.placeholder='或直接輸入：年-月-日';t.inputMode='numeric';t.autocomplete='off';t.style.marginTop='6px';d.parentNode.appendChild(t);
+d.addEventListener('change',function(){t.value=d.value;});
+t.addEventListener('input',function(){var v=t.value.trim().replace(/[\/\.]/g,'-');var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m){d.value=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');d.dispatchEvent(new Event('change',{bubbles:true}));}});});})();
+</script>
 </body>
 </html>
