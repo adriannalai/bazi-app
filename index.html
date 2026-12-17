@@ -659,6 +659,72 @@
     .quote-body{gap:14px}.quote-body .lotus{width:68px}.quote-body p{font-size:16px}
     .fortune-grid{gap:9px}
   }
+
+  /* 雙人合盤 */
+  .bottom-nav{grid-template-columns:repeat(5,1fr)}
+  .bottom-nav button{letter-spacing:.08em;text-indent:.08em;font-size:13px}
+  #s-compat{background:none;border:0;box-shadow:none;padding:4px 0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #s-compat::before{display:none}
+  .compat-form{margin-top:20px}
+  .person-card{position:relative;padding:26px 22px;border-radius:18px;
+    background:linear-gradient(165deg,rgba(38,32,78,.72),rgba(10,13,32,.86) 62%,rgba(26,20,58,.80));
+    border:1px solid rgba(232,197,122,.58);
+    box-shadow:inset 0 0 0 1px rgba(255,243,207,.07),inset 0 1px 0 rgba(255,243,207,.16),0 18px 44px rgba(0,0,0,.40);
+    -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15)}
+  .person-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(232,197,122,.30);border-radius:13px;pointer-events:none}
+  .person-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .person-moon{flex:none;width:44px;height:44px;border:1px solid rgba(232,197,122,.70);border-radius:50%;
+    display:grid;place-items:center;color:#F1D79B;font-size:20px;line-height:1;
+    background:radial-gradient(circle at 38% 32%,rgba(240,210,142,.24),rgba(7,10,24,.72) 68%);
+    box-shadow:0 0 16px rgba(232,197,122,.18)}
+  .person-head h3{font-size:23px;letter-spacing:.14em;color:#F1D79B}
+  .person-head p{font-size:12.5px;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+  .person-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .person-fields .wide{grid-column:1/-1}
+  .compat-link{display:flex;align-items:center;gap:14px;max-width:240px;margin:-2px auto;color:#F1D79B}
+  .compat-link::before,.compat-link::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(232,197,122,.85))}
+  .compat-link::after{background:linear-gradient(90deg,rgba(232,197,122,.85),transparent)}
+  .compat-link span{font-size:17px;line-height:1;text-shadow:0 0 10px rgba(232,197,122,.9)}
+  .compat-main .pair-line{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.10em;color:#EDE2C6;
+    margin-top:12px;text-shadow:0 1px 8px rgba(0,0,0,.7);overflow-wrap:anywhere}
+  .compat-main .pair-line .heart{color:#F0D28E;margin:0 6px;text-shadow:0 0 10px rgba(240,210,142,.9)}
+  .compat-main .verdict-line{font-family:var(--serif);font-size:19px;letter-spacing:.14em;text-indent:.14em;color:#F7EFDB;
+    margin-top:6px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .compat-main .score-bar{grid-template-columns:84px minmax(0,1fr) 36px}
+  .compat-main .score-bar .lab{font-size:16px;letter-spacing:.08em}
+  .compat-people{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .compat-person{position:relative;padding:18px 13px;border-radius:16px;text-align:center;
+    background:linear-gradient(160deg,rgba(43,36,88,.74),rgba(10,13,32,.90));
+    border:1px solid rgba(232,197,122,.58);
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.18),0 14px 32px rgba(0,0,0,.38);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .compat-person::before{content:"";position:absolute;inset:6px;border:1px solid rgba(232,197,122,.26);border-radius:12px;pointer-events:none}
+  .compat-person h3{font-size:18px;letter-spacing:.10em;color:#F7EFDB;overflow-wrap:anywhere}
+  .compat-person .me-stem{font-family:var(--serif);font-size:30px;font-weight:900;letter-spacing:.12em;text-indent:.12em;line-height:1.35;margin-top:6px}
+  .compat-person .me-note{font-size:12.5px;color:var(--muted);line-height:1.75}
+  .mini-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}
+  .mini-pillars div{background:rgba(7,10,24,.66);border:1px solid rgba(232,197,122,.28);border-radius:10px;padding:8px 2px}
+  .mini-pillars div.day{border-color:rgba(255,231,170,.90);box-shadow:0 0 12px rgba(232,197,122,.16)}
+  .mini-pillars span{display:block;font-size:11px;color:var(--faint);letter-spacing:.08em}
+  .mini-pillars b{display:block;font-family:var(--serif);font-size:18px;font-weight:900;line-height:1.4;white-space:nowrap}
+  .compat-person .tags{justify-content:center;margin-top:12px}
+  .compat-card h3{font-size:21px;letter-spacing:.14em;text-indent:.14em;color:#F1D79B;text-align:center}
+  .compat-card h3::after{content:"✦";display:block;font-size:10px;color:rgba(232,197,122,.85);margin-top:7px;
+    text-shadow:0 0 8px rgba(232,197,122,.7)}
+  .mode-name{font-family:var(--serif);font-size:25px;font-weight:900;letter-spacing:.10em;text-align:center;color:#F7EFDB;margin-top:14px;line-height:1.5}
+  .dir-block{border:1px solid rgba(232,197,122,.30);border-radius:14px;padding:16px;margin-top:14px;
+    background:linear-gradient(160deg,rgba(38,32,78,.50),rgba(7,10,24,.70))}
+  .dir-block h4{margin:0;font-family:var(--serif);font-size:17px;letter-spacing:.08em;color:#F7EFDB;overflow-wrap:anywhere}
+  .dir-block p{color:var(--muted);font-size:14px;line-height:1.85;margin-top:8px}
+  .dir-block p b{color:#F1D79B}
+  .comp-els{display:grid;gap:9px;margin-top:13px}
+  .comp-el{display:grid;grid-template-columns:2em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:13.5px}
+  .comp-el .pct{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  @media(max-width:460px){
+    .person-fields{grid-template-columns:1fr}
+    .compat-people{grid-template-columns:1fr}
+    .mini-pillars b{font-size:20px}
+  }
 </style>
 </head>
 <body>
@@ -755,6 +821,73 @@
     <section class="panel" id="s-life"></section>
   </div>
 
+  <section class="panel" id="s-compat" aria-labelledby="h-compat">
+    <div class="page-head"><h2 class="gold-title" id="h-compat">雙人合盤</h2><p>兩個人怎樣互補</p>
+      <div class="orn-divider" aria-hidden="true"><span>✦</span></div></div>
+    <p class="page-note">輸入兩個人的出生資料，看看彼此最需要的力量是否互相補足、相處節奏如何、哪些方面較合拍、哪些方面值得多花一點耐性。不知道對方出生時間也可以，只以年、月、日三柱計算。</p>
+    <form id="compat-form" class="compat-form" novalidate>
+      <div class="person-card">
+        <div class="person-head"><span class="person-moon" aria-hidden="true">☾</span>
+          <div><h3>你</h3><p>第一個人的出生資料</p></div></div>
+        <div class="person-fields">
+          <label class="f"><span>稱呼（可選填）</span><input type="text" id="c1-name" placeholder="你" autocomplete="off" maxlength="12"></label>
+          <label class="f"><span>性別</span>
+            <select id="c1-gender"><option value="f">女</option><option value="m">男</option></select></label>
+          <label class="f"><span>出生日期（西曆）</span><input type="date" id="c1-date" min="1900-01-01" max="2100-12-31" required></label>
+          <label class="f"><span>出生時間</span><input type="time" id="c1-time"></label>
+          <label class="f wide"><span>出生地時區</span>
+            <select id="c1-tz">
+              <option value="8" selected>UTC+8（香港、台灣、中國內地）</option>
+              <option value="9">UTC+9（日本、韓國）</option>
+              <option value="7">UTC+7（泰國、越南）</option>
+              <option value="10">UTC+10（澳洲東部）</option>
+              <option value="0">UTC+0（英國）</option>
+              <option value="1">UTC+1（歐洲中部）</option>
+              <option value="-5">UTC−5（美國東部）</option>
+              <option value="-8">UTC−8（美國西部）</option>
+            </select></label>
+          <label class="check wide"><input type="checkbox" id="c1-notime"> 不知道出生時間（只排年、月、日三柱）</label>
+        </div>
+      </div>
+      <div class="compat-link" aria-hidden="true"><span>✦</span></div>
+      <div class="person-card">
+        <div class="person-head"><span class="person-moon" aria-hidden="true">✦</span>
+          <div><h3>對方</h3><p>第二個人的出生資料</p></div></div>
+        <div class="person-fields">
+          <label class="f"><span>稱呼（可選填）</span><input type="text" id="c2-name" placeholder="對方" autocomplete="off" maxlength="12"></label>
+          <label class="f"><span>性別</span>
+            <select id="c2-gender"><option value="m">男</option><option value="f">女</option></select></label>
+          <label class="f"><span>出生日期（西曆）</span><input type="date" id="c2-date" min="1900-01-01" max="2100-12-31" required></label>
+          <label class="f"><span>出生時間</span><input type="time" id="c2-time"></label>
+          <label class="f wide"><span>出生地時區</span>
+            <select id="c2-tz">
+              <option value="8" selected>UTC+8（香港、台灣、中國內地）</option>
+              <option value="9">UTC+9（日本、韓國）</option>
+              <option value="7">UTC+7（泰國、越南）</option>
+              <option value="10">UTC+10（澳洲東部）</option>
+              <option value="0">UTC+0（英國）</option>
+              <option value="1">UTC+1（歐洲中部）</option>
+              <option value="-5">UTC−5（美國東部）</option>
+              <option value="-8">UTC−8（美國西部）</option>
+            </select></label>
+          <label class="check wide"><input type="checkbox" id="c2-notime"> 不知道出生時間（只排年、月、日三柱）</label>
+        </div>
+      </div>
+      <label class="f"><span>子時換日規則（兩人相同）</span>
+        <select id="compat-zi">
+          <option value="23" selected>23:00 換日（子時起計次日）</option>
+          <option value="0">00:00 換日（夜子時仍計當日）</option>
+        </select></label>
+      <p class="err" id="compat-err" role="alert"></p>
+      <div class="form-foot">
+        <button class="btn" type="submit">看看怎樣互補</button>
+        <button class="btn-ghost" type="button" id="compat-clear">清除合盤輸入</button>
+        <p class="privacy">所有計算均在本機瀏覽器內完成，兩人的出生資料不會上傳，亦不會儲存於此裝置；關閉頁面後即會消失。</p>
+      </div>
+    </form>
+    <div id="compat-results" aria-live="polite"></div>
+  </section>
+
   <footer>
     <p><strong>免責聲明：</strong>本頁內容屬傳統文化與娛樂參考，旨在提供自我反思的角度，並非科學預測。命理說法未經科學驗證，請勿以此作為醫療、投資、婚姻或其他重大決定的依據；如有需要，請諮詢相關專業人士。</p>
     <p>計算說明：節氣時刻以太陽視黃經公式實算（誤差約數分鐘）；未作真太陽時與夏令時間修正。如出生時刻非常接近節氣交界或子時，排盤結果可能因流派取捨而有所不同。</p>
@@ -765,6 +898,7 @@
   <button type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>首頁</button>
   <button type="button" data-view="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="4" ry="8.5"/><path d="M3.5 12h17M5.2 7h13.6M5.2 17h13.6"/></svg>命盤</button>
   <button type="button" data-view="fortune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15.5A8 8 0 1 1 8.5 5a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M18.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>運勢</button>
+  <button type="button" data-view="compat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/><path d="M12 9.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>合盤</button>
   <button type="button" data-view="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.8-3.4 4.2-5 7-5s5.2 1.6 7 5"/></svg>我的</button>
 </nav>
 
@@ -2293,6 +2427,304 @@ function render(c){
 }
 
 
+/* ---------- 雙人合盤：用神互補、配偶宮與配偶星、兩盤合沖、餓命趣味標籤 ---------- */
+var COMPAT_ACTIVITY=[
+  "一起散步、接觸大自然，或者一起學一件新事情",
+  "一起見陽光、適量運動，並把心裡的話坦白說出來",
+  "建立固定的相處節奏，一起煮食、整理生活和慢慢累積",
+  "把分工和界線說清楚，整理好事情再一起放鬆",
+  "留一點安靜時間，慢慢傾聽、休息，不急於下結論"];
+var COMPAT_HE6=[[0,1,2],[2,11,0],[3,10,1],[4,9,3],[5,8,4],[6,7,null]];
+var COMPAT_HALF=[[8,0,4],[0,4,4],[11,3,0],[3,7,0],[2,6,1],[6,10,1],[5,9,3],[9,1,3]];
+function compatPct(a,e){ return a.sc[e]/a.total*100; }
+function compatClamp(x){ return Math.round(Math.max(38,Math.min(96,x))); }
+function compatPair(list,x,y){
+  for(var i=0;i<list.length;i++)
+    if((list[i][0]===x&&list[i][1]===y)||(list[i][0]===y&&list[i][1]===x)) return list[i];
+  return null;
+}
+function branchPairKind(x,y){
+  if(x===y) return {k:"同",el:BRANCH_EL[x]};
+  if(mod(x-y,12)===6) return {k:"沖",el:null};
+  var h=compatPair(COMPAT_HE6,x,y);
+  if(h) return {k:"六合",el:h[2]};
+  var half=compatPair(COMPAT_HALF,x,y);
+  if(half) return {k:"半合",el:half[2]};
+  if(compatPair([[0,3],[2,5],[5,8],[2,8],[1,10],[10,7]],x,y)) return {k:"刑",el:null};
+  if(compatPair([[0,7],[1,6],[3,4],[8,11],[9,10]],x,y)) return {k:"害",el:null};
+  return null;
+}
+function stemClash(x,y){ return !!compatPair([[0,6],[1,7],[2,8],[3,9]],x,y); }
+/* 用神互補（單向）：對方的五行分佈與日主，補不補到自己最需要的力量 */
+function complementDir(self,other){
+  var w=[1,.72,.5], sum=0, wsum=0;
+  self.a.xi.forEach(function(e,i){ sum+=compatPct(other.a,e)*(w[i]||.5); wsum+=(w[i]||.5); });
+  var support=sum/wsum;
+  var jiAvg=self.a.ji.length?self.a.ji.reduce(function(s,e){return s+compatPct(other.a,e);},0)/self.a.ji.length:0;
+  var dayHit=self.a.xi.indexOf(other.c.meEl)>=0, dayJi=self.a.ji.indexOf(other.c.meEl)>=0;
+  var score=64+(support-19)*1.7-Math.max(0,jiAvg-21)*.8+(dayHit?5:dayJi?-4:0)+
+    (self.a.xi.indexOf(BRANCH_EL[other.c.pillars[1].b])>=0?2:0);
+  return {score:compatClamp(score),support:support,dayHit:dayHit,dayJi:dayJi,
+    totalPct:self.a.xi.reduce(function(s,e){return s+compatPct(other.a,e);},0)};
+}
+function spouseStarOf(p){
+  var female=p.c.inp.gender==="f";
+  var el=female?p.a.officer:p.a.wealth, name=female?"官星":"財星";
+  var stemHits=[], hiddenHits=[];
+  p.c.pillars.forEach(function(q,i){
+    if(q.none) return;
+    if(i!==2&&stemEl(q.s)===el) stemHits.push(i);
+    if(HIDDEN[q.b].some(function(h){return stemEl(h)===el;})) hiddenHits.push(i);
+  });
+  var where=stemHits.concat(hiddenHits.filter(function(i){return stemHits.indexOf(i)<0;}));
+  var disturbed=[], seenPair={};
+  p.c.pillars.forEach(function(q,i){
+    if(q.none||where.indexOf(i)<0) return;
+    p.c.pillars.forEach(function(r,j){
+      if(r.none||j===i) return;
+      var key=Math.min(i,j)+"-"+Math.max(i,j);
+      if(seenPair[key]) return; seenPair[key]=1;
+      if(mod(q.b-r.b,12)===6) disturbed.push(q.t+BRANCHES[q.b]+"與"+r.t+BRANCHES[r.b]+"相沖");
+      if(mod(q.s-r.s,10)===5) disturbed.push(q.t+STEMS[q.s]+"與"+r.t+STEMS[r.s]+"相合");
+    });
+  });
+  return {el:el,name:name,stemHits:stemHits,hiddenHits:hiddenHits,where:where,disturbed:disturbed,
+    clarity:stemHits.length?"較清晰":hiddenHits.length?"較含蓄":"未明顯出現"};
+}
+function spousePalaceOf(p){
+  var day=p.c.pillars[2], rels=[];
+  p.c.pillars.forEach(function(q,i){
+    if(q.none||i===2) return;
+    var k=branchPairKind(day.b,q.b);
+    if(k&&k.k!=="同") rels.push("日支"+BRANCHES[day.b]+"與"+q.t+BRANCHES[q.b]+((k.k==="沖"||k.k==="刑"||k.k==="害")?"相"+k.k:k.k));
+    if(mod(day.s-q.s,10)===5) rels.push("日干"+STEMS[day.s]+"與"+q.t+STEMS[q.s]+"相合");
+  });
+  return {b:day.b,el:BRANCH_EL[day.b],rels:rels};
+}
+/* 兩盤干支合沖：日柱權重最高，其次月柱 */
+function crossRelations(A,B){
+  var items=[];
+  A.c.pillars.forEach(function(p,i){
+    if(p.none) return;
+    B.c.pillars.forEach(function(q,j){
+      if(q.none) return;
+      var w=(i===2&&j===2)?3:(i===2||j===2)?1.8:(i===1&&j===1)?1.6:1;
+      var pa=A.name+p.t, pb=B.name+q.t;
+      if(mod(p.s-q.s,10)===5)
+        items.push({good:true,w:w*1.1,t:pa+STEMS[p.s]+"與"+pb+STEMS[q.s]+"天干相合"});
+      else if(stemClash(p.s,q.s))
+        items.push({good:false,w:w,t:pa+STEMS[p.s]+"與"+pb+STEMS[q.s]+"天干相沖"});
+      var k=branchPairKind(p.b,q.b);
+      if(!k) return;
+      if(k.k==="六合") items.push({good:true,w:w*1.2,t:pa+BRANCHES[p.b]+"與"+pb+BRANCHES[q.b]+"六合"+(k.el===null?"":ELS[k.el])});
+      else if(k.k==="半合") items.push({good:true,w:w*.7,t:pa+BRANCHES[p.b]+"與"+pb+BRANCHES[q.b]+"半合"+ELS[k.el]});
+      else if(k.k==="沖") items.push({good:false,w:w*1.2,t:pa+BRANCHES[p.b]+"與"+pb+BRANCHES[q.b]+"六沖"});
+      else if(k.k==="刑"||k.k==="害") items.push({good:false,w:w*.5,t:pa+BRANCHES[p.b]+"與"+pb+BRANCHES[q.b]+"相"+k.k+"（低權重）"});
+      else if(k.k==="同"&&(i===j&&(i===2||i===0)))
+        items.push({good:true,w:w*.6,t:pa+"與"+pb+"同為"+BRANCHES[p.b]});
+    });
+  });
+  return items;
+}
+function compatBar(label,score){
+  return '<div class="score-bar"><span class="lab">'+label+'</span>'+
+    '<div class="score-track"><div class="score-fill" style="width:'+score+'%"></div></div>'+
+    '<span class="score-num">'+score+'</span></div>';
+}
+function compatStarSVG(){
+  return '<svg class="big-star" viewBox="0 0 100 100" aria-hidden="true">'+
+    '<defs><radialGradient id="compatGold" cx="50%" cy="42%" r="65%">'+
+    '<stop offset="0%" stop-color="#FFF6DA"/><stop offset="55%" stop-color="#F0D28E"/><stop offset="100%" stop-color="#C79E52"/>'+
+    '</radialGradient></defs>'+
+    '<polygon points="'+starPoints(50,50,48,10,8)+'" fill="url(#compatGold)" stroke="#FFF0C4" stroke-width="1"/>'+
+    '<circle cx="50" cy="50" r="5" fill="#FFF6DA"/></svg>';
+}
+function compatPersonHTML(p){
+  var c=p.c;
+  var mini=c.pillars.map(function(q,i){
+    return '<div'+(i===2?' class="day"':"")+'><span>'+q.t+'</span><b>'+
+      (q.none?"—":gzHTML(q.s,q.b))+'</b></div>';
+  }).join("");
+  return '<div class="compat-person"><h3>'+esc(p.name)+'</h3>'+
+    '<div class="me-stem c'+c.meEl+'">'+STEMS[c.me]+ELS[c.meEl]+'</div>'+
+    '<p class="me-note">'+PLAIN_STEM[c.me]+'。<br>自己的力量：'+plainLevelShort(p.a.level)+
+    (c.inp.noTime?'<br>出生時間不詳，只排三柱':"")+'</p>'+
+    '<div class="mini-pillars">'+mini+'</div>'+
+    '<div class="tags">'+p.a.xi.map(function(e){return '<span class="tag">需要'+ELS[e]+'</span>';}).join("")+
+    '<span class="tag dim">'+p.hungry.n+'</span></div></div>';
+}
+function compatHTML(A,B){
+  var dirAB=complementDir(A,B), dirBA=complementDir(B,A);
+  var complement=compatClamp((dirAB.score+dirBA.score)/2);
+  var cross=crossRelations(A,B);
+  var goodW=cross.filter(function(x){return x.good;}).reduce(function(s,x){return s+x.w;},0);
+  var fricW=cross.filter(function(x){return !x.good;}).reduce(function(s,x){return s+x.w;},0);
+  var crossScore=compatClamp(66+(goodW-fricW)*2.1);
+  /* 相處節奏：兩個日主與兩個日支 */
+  var stemHe=mod(A.c.me-B.c.me,10)===5, stemChong=stemClash(A.c.me,B.c.me);
+  var relD=mod(B.c.meEl-A.c.meEl,5);
+  var dayKind=branchPairKind(A.c.pillars[2].b,B.c.pillars[2].b);
+  var rhythm=66+(stemHe?14:relD===0?6:(relD===1||relD===4)?10:-4)+(stemChong?-8:0);
+  if(dayKind) rhythm+={"六合":14,"半合":9,"同":6,"沖":-12,"刑":-6,"害":-6}[dayKind.k]||0;
+  else{
+    var bd=mod(BRANCH_EL[B.c.pillars[2].b]-BRANCH_EL[A.c.pillars[2].b],5);
+    rhythm+=(bd===1||bd===4)?5:bd===0?3:-3;
+  }
+  rhythm=compatClamp(rhythm);
+  /* 餓命趣味標籤 */
+  var hungrySame=A.hungry.el===B.hungry.el;
+  var hungryOpp=!!compatPair([[3,0],[4,1]],A.hungry.el,B.hungry.el);
+  var hungryAvg=(compatPct(B.a,A.hungry.el)+compatPct(A.a,B.hungry.el))/2;
+  var hungryScore=compatClamp(62+(hungryOpp?12:hungrySame?2:5)+(hungryAvg-18)*.8);
+  var overall=compatClamp(complement*.48+rhythm*.20+crossScore*.20+hungryScore*.12);
+  var verdict=overall>=82?"互補感較強":overall>=72?"頗能互相補足":overall>=62?"各有長短 · 慢慢磨合":"需要多一點耐性和溝通";
+  var starA=spouseStarOf(A), starB=spouseStarOf(B);
+  var palA=spousePalaceOf(A), palB=spousePalaceOf(B);
+  var commonXi=A.a.xi.filter(function(e){return B.a.xi.indexOf(e)>=0;});
+
+  var modeName, modeText;
+  if(stemHe){
+    modeName="互相牽引型";
+    modeText=esc(A.name)+"的"+STEMS[A.c.me]+"與"+esc(B.name)+"的"+STEMS[B.c.me]+"在傳統上屬於「天干相合」，即兩個代表自己的字互相牽引。相處時容易感到親近、願意遷就對方；要留意的是，太遷就時也可能把自己的需要收起，記得偶爾坦白說出自己的想法。";
+  }else if(relD===0){
+    modeName="同類同行型";
+    modeText="兩個人同屬"+ELS[A.c.meEl]+"，像同一種力量走在一起。傳統上認為彼此容易明白對方的想法和節奏，像朋友一樣自然；要留意的是，優點相似，盲點也可能相似，遇到難題時不妨主動尋找不同的意見。";
+  }else if(relD===1||relD===4){
+    var giver=relD===1?A:B, receiver=relD===1?B:A;
+    modeName="滋養成長型";
+    modeText=esc(giver.name)+"的"+ELS[giver.c.meEl]+"能生助"+esc(receiver.name)+"的"+ELS[receiver.c.meEl]+"，傳統上像一個人較容易給予支持、另一個人較容易因此成長。這種節奏通常較順，但支持的一方也要記得照顧自己，不要只付出而忘記休息。";
+  }else{
+    modeName="有火花也要磨合型";
+    modeText="兩個人的力量在傳統上屬於互相制約的關係，即彼此的想法和節奏較不同。不同不一定是壞事，往往正因不同才有火花、能看見對方看不見的角度；只是意見不合時，宜先說自己的需要，不要急於說服對方。";
+  }
+
+  var good=[], friction=[];
+  if(dirAB.score>=68) good.push("<b>"+esc(B.name)+"補得到"+esc(A.name)+"</b>——"+esc(A.name)+"最需要的"+A.a.xi.map(function(e){return ELS[e];}).join("、")+"，在"+esc(B.name)+"命盤裡合共約 "+Math.round(dirAB.totalPct)+"%，傳統上相處時較容易感到被支持。");
+  if(dirBA.score>=68) good.push("<b>"+esc(A.name)+"補得到"+esc(B.name)+"</b>——"+esc(B.name)+"最需要的"+B.a.xi.map(function(e){return ELS[e];}).join("、")+"，在"+esc(A.name)+"命盤裡合共約 "+Math.round(dirBA.totalPct)+"%，傳統上較容易令"+esc(B.name)+"感到被支持。");
+  if(stemHe) good.push("<b>兩個日主相合</b>——代表兩個人的字互相牽引，傳統上容易親近、願意互相遷就。");
+  else if(relD===1||relD===4) good.push("<b>兩個日主相生</b>——一方的力量能滋養另一方，相處節奏通常較順。");
+  else if(relD===0) good.push("<b>兩個日主同類</b>——想法和節奏較接近，容易明白對方。");
+  if(dayKind&&(dayKind.k==="六合"||dayKind.k==="半合"))
+    good.push("<b>配偶宮相合</b>——兩個人的日支"+BRANCHES[palA.b]+"與"+BRANCHES[palB.b]+dayKind.k+"，傳統上看親密關係的位置互相配合。");
+  else if(dayKind&&dayKind.k==="同")
+    good.push("<b>配偶宮相同</b>——兩個人的日支同為"+BRANCHES[palA.b]+"，對親密關係的期望較接近。");
+  if(commonXi.length) good.push("<b>有共同的充電方式</b>——兩個人都需要"+commonXi.map(function(e){return ELS[e];}).join("、")+"，可以"+COMPAT_ACTIVITY[commonXi[0]]+"。");
+  if(hungryOpp) good.push("<b>餓命相反</b>——"+esc(A.name)+"是"+A.hungry.n+"、"+esc(B.name)+"是"+B.hungry.n+"，趣味說法認為一冷一熱、互相調節。");
+  if(cross.filter(function(x){return x.good;}).length>=4)
+    good.push("<b>兩盤相合之處不少</b>——干支之間有多處相合，傳統上日常配合較容易找到默契。");
+  if(!good.length) good.push("<b>未見特別強的傳統互補訊號</b>——這不代表不合拍，只表示默契較多要靠日常溝通慢慢建立，而不是一開始便自動出現。");
+
+  if(dirAB.score<58) friction.push("<b>"+esc(A.name)+"的需要未必能在"+esc(B.name)+"身上得到</b>——"+esc(A.name)+"最需要的"+A.a.xi.map(function(e){return ELS[e];}).join("、")+"，在"+esc(B.name)+"命盤裡不算多，宜自己也安排補充的方法，不要把所有期望放在對方身上。");
+  if(dirBA.score<58) friction.push("<b>"+esc(B.name)+"的需要未必能在"+esc(A.name)+"身上得到</b>——"+esc(B.name)+"最需要的"+B.a.xi.map(function(e){return ELS[e];}).join("、")+"，在"+esc(A.name)+"命盤裡不算多，"+esc(B.name)+"也需要自己的空間和支援。");
+  if(dayKind&&dayKind.k==="沖")
+    friction.push("<b>配偶宮相沖</b>——兩個人的日支"+BRANCHES[palA.b]+"與"+BRANCHES[palB.b]+"六沖，傳統上親密關係的位置節奏較不同，容易一個想快、一個想慢；沖主變動，不代表不好，重要事情不要在情緒最高時決定便可。");
+  else if(dayKind&&(dayKind.k==="刑"||dayKind.k==="害"))
+    friction.push("<b>配偶宮有小磨擦標籤</b>——兩個人的日支相"+dayKind.k+"，這是低權重的傳統標籤，只提示說話時多留一點餘地。");
+  if(stemChong) friction.push("<b>兩個日主相沖</b>——代表兩個人的字正面相碰，意見不合時容易各不相讓，宜先停一停再談。");
+  else if(!stemHe&&(relD===2||relD===3))
+    friction.push("<b>想法和節奏較不同</b>——兩個人的力量互相制約，容易一個重行動、一個重感受，需要把期望說清楚。");
+  if(A.a.level==="身強"&&B.a.level==="身強")
+    friction.push("<b>兩個人的力量都充足</b>——各有主意是好事，但決定事情時宜先分工，不要兩個人同時搶著主導。");
+  if(A.a.level==="身弱"&&B.a.level==="身弱")
+    friction.push("<b>兩個人都需要支援</b>——同時疲倦時容易一起低落，宜各自保留休息和朋友支援，不要只靠對方充電。");
+  if(hungrySame) friction.push("<b>同是"+A.hungry.n+"</b>——趣味說法認為兩個人想要同一種力量，容易明白對方，但也可能同時需要被照顧，記得輪流做支持的一方。");
+  if(cross.filter(function(x){return !x.good;}).length>=5)
+    friction.push("<b>兩盤相沖之處較多</b>——日常小事容易有不同做法，把規矩和分工預先說清楚，會比臨場爭論輕鬆。");
+  if(!friction.length) friction.push("<b>未見明顯的傳統沖剋</b>——節奏大致配合；任何關係仍然需要溝通，順的時候更值得把感謝說出口。");
+
+  var tips=[];
+  if(commonXi.length) tips.push("<b>一起充電</b>——兩個人都需要"+ELS[commonXi[0]]+"，不妨定期"+COMPAT_ACTIVITY[commonXi[0]]+"。");
+  else tips.push("<b>輪流照顧需要</b>——"+esc(A.name)+"需要"+ELS[A.a.xi[0]]+"、"+esc(B.name)+"需要"+ELS[B.a.xi[0]]+"，可以輪流"+COMPAT_ACTIVITY[A.a.xi[0]]+"，以及"+COMPAT_ACTIVITY[B.a.xi[0]]+"。");
+  if(dayKind&&dayKind.k==="沖"||stemChong)
+    tips.push("<b>情緒高時先停一停</b>——意見不合時先休息一會，冷靜後再談事情本身，不要在最激動的一刻下決定。");
+  else if(!stemHe&&(relD===2||relD===3))
+    tips.push("<b>先說需要，後說方法</b>——先講自己真正需要甚麼，再一起想方法，較不容易變成誰說服誰。");
+  else tips.push("<b>把需要說出口</b>——節奏再配合，對方也不會讀心；需要陪伴或需要空間時，直接說出來最輕鬆。");
+  if(A.a.level==="身強"&&B.a.level==="身強")
+    tips.push("<b>大事分工</b>——預先決定哪一類事情由誰主導，另一個人給意見，減少同時主導的磨擦。");
+  else if(A.a.level==="身弱"&&B.a.level==="身弱")
+    tips.push("<b>各自保留支援</b>——休息、朋友和興趣都不要放棄，兩個人都站穩，相處才輕鬆。");
+  tips.push("<b>定期談感受</b>——每星期留一點不受打擾的時間，談談這一星期甚麼做得好、甚麼想調整，小事便不會累積成大事。");
+
+  function dirBlock(self,other,dir){
+    var judge=dir.score>=74?"補足感較明顯":dir.score>=60?"有一定補足":"補足不算明顯";
+    return '<div class="dir-block"><h4>'+esc(other.name)+' → '+esc(self.name)+'　·　'+dir.score+' 分</h4>'+
+      '<p>'+esc(self.name)+'最需要<b>'+self.a.xi.map(function(e){return ELS[e]+"（"+PLAIN_EL[e]+"）";}).join("、")+'</b>。'+
+      esc(other.name)+'命盤裡這幾種力量合共約 <b>'+Math.round(dir.totalPct)+'%</b>，'+judge+'。'+
+      (dir.dayHit?esc(other.name)+"本身是"+STEMS[other.c.me]+ELS[other.c.meEl]+"，正是"+esc(self.name)+"需要的力量之一。"
+        :dir.dayJi?esc(other.name)+"本身是"+STEMS[other.c.me]+ELS[other.c.meEl]+"，不是"+esc(self.name)+"最需要的力量，補足主要看命盤其他部分。"
+        :esc(other.name)+"本身是"+STEMS[other.c.me]+ELS[other.c.meEl]+"，作用中性。")+'</p>'+
+      '<div class="comp-els">'+self.a.xi.map(function(e){
+        var pc=Math.round(compatPct(other.a,e));
+        return '<div class="comp-el"><span class="c'+e+'">'+ELS[e]+'</span>'+
+          '<div class="el-track"><div class="el-fill" style="width:'+pc+'%;background:linear-gradient(90deg,'+EL_COLOR[e]+',#F0D28E)"></div></div>'+
+          '<span class="pct">'+pc+'%</span></div>';
+      }).join("")+'</div></div>';
+  }
+  function spouseLine(p,star,pal){
+    var palNote=p.a.xi.indexOf(pal.el)>=0?"它所屬的力量正是自己需要的，傳統上較能從親密關係得到支持":
+                p.a.ji.indexOf(pal.el)>=0?"它所屬的力量不是自己最需要的，提示親密關係裡要多留意自己的節奏":"作用中性";
+    var starNote=star.clarity==="較清晰"?"在命盤表面便看得見，傳統上對伴侶的形象和期望較清晰":
+                 star.clarity==="較含蓄"?"藏在地支裡面，傳統上感情較含蓄、要慢慢相處才看得清":
+                 "在命盤裡未明顯出現，傳統上只表示這方面的標籤較淡，不代表沒有感情";
+    return "<li><b>"+esc(p.name)+"</b>——配偶宮是"+BRANCHES[pal.b]+"（屬"+ELS[pal.el]+"），"+palNote+
+      (pal.rels.length?"；自己命盤裡"+pal.rels.join("、")+"，關係容易受生活其他方面牽動":"")+
+      "。配偶星（"+star.name+"，屬"+ELS[star.el]+"）"+starNote+
+      (star.disturbed.length?"；它所處的位置有合沖（"+star.disturbed.join("、")+"），傳統上提示感情容易受環境影響，宜多溝通":"")+"。</li>";
+  }
+  var hungryText=hungryOpp?
+      "兩個人一個是"+A.hungry.n+"、一個是"+B.hungry.n+"，屬於相反餓命。趣味說法認為出生季節的寒熱剛好相反，一個人想要的，往往是另一個人較多的，較容易互相調節。":
+    hungrySame?
+      "兩個人同是"+A.hungry.n+"，想要同一種力量。趣味說法認為這樣容易明白對方的需要，但也可能同時想被照顧，記得輪流支持對方。":
+      esc(A.name)+"是"+A.hungry.n+"、"+esc(B.name)+"是"+B.hungry.n+"，餓命不同但不是相反。趣味說法只當作口味不同，沒有好壞之分。";
+  var noTimeNote=(A.c.inp.noTime||B.c.inp.noTime)?
+    '<p class="note">'+(A.c.inp.noTime&&B.c.inp.noTime?"兩個人都沒有出生時間":(A.c.inp.noTime?esc(A.name):esc(B.name))+"沒有出生時間")+
+    '，有關命盤只以年、月、日三柱計算；知道時間後重看一次，細節可能會有所不同。</p>':"";
+
+  return '<div class="fortune-main compat-main"><h3>互補指數</h3>'+compatStarSVG()+
+    '<div class="overall-score">'+overall+'<small>分</small></div>'+
+    '<p class="verdict-line">'+verdict+'</p>'+
+    '<p class="pair-line">'+esc(A.name)+' '+STEMS[A.c.me]+ELS[A.c.meEl]+
+    '<span class="heart" aria-hidden="true">✦</span>'+esc(B.name)+' '+STEMS[B.c.me]+ELS[B.c.meEl]+'</p>'+
+    '<div class="score-bars">'+compatBar("互相補足",complement)+compatBar("相處節奏",rhythm)+
+    compatBar("合拍訊號",crossScore)+compatBar("趣味餓命",hungryScore)+'</div></div>'+
+    '<p class="note" style="text-align:center;margin-top:14px">指數按兩盤的傳統結構計算，只用來比較互補程度，不是感情好壞的判決。</p>'+
+    '<div class="compat-people">'+compatPersonHTML(A)+compatPersonHTML(B)+'</div>'+
+    '<div class="glass-card compat-card"><h3>相處模式</h3>'+
+    '<p class="mode-name">'+modeName+'</p><p class="plain-lead">'+modeText+'</p>'+noTimeNote+'</div>'+
+    '<div class="glass-card compat-card"><h3>哪些方面較合拍</h3>'+
+    '<ul class="plain" style="margin-top:14px">'+good.slice(0,5).map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+    '<div class="glass-card compat-card"><h3>哪些方面要磨合</h3>'+
+    '<ul class="plain" style="margin-top:14px">'+friction.slice(0,5).map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul></div>'+
+    '<div class="glass-card compat-card"><h3>互相補足</h3>'+
+    '<p class="plain-lead">這是合盤最重要的一步，專業上叫「用神互補」：不是看生肖是否相合，而是看對方命盤裡，是否有自己最需要的力量；兩邊都會計算。</p>'+
+    dirBlock(A,B,dirAB)+dirBlock(B,A,dirBA)+'</div>'+
+    '<div class="glass-card compat-card"><h3>親密關係的位置</h3>'+
+    '<p class="plain-lead">「配偶宮」是日柱第二個字，傳統上看親密關係的位置；「配偶星」是傳統上代表伴侶的標籤（女命看官星、男命看財星）。兩者都只是參考標籤，不會斷言婚姻結果。</p>'+
+    '<p class="plain-lead">兩個人的配偶宮：'+esc(A.name)+'是'+BRANCHES[palA.b]+'、'+esc(B.name)+'是'+BRANCHES[palB.b]+'，'+
+    (dayKind?"屬於「"+dayKind.k+"」。":"沒有明顯的合沖，節奏大致中性。")+'</p>'+
+    '<ul class="plain" style="margin-top:12px">'+spouseLine(A,starA,palA)+spouseLine(B,starB,palB)+'</ul></div>'+
+    '<div class="glass-card compat-card"><h3>餓命趣味標籤</h3>'+
+    '<p class="plain-lead">「餓命」是按出生日期看季節最欠哪一種力量的趣味分類，權重最低，當作相處話題便可。</p>'+
+    '<p class="plain-lead">'+hungryText+'</p></div>'+
+    '<div class="glass-card compat-card"><h3>相處小提示</h3>'+
+    '<ul class="plain" style="margin-top:14px">'+tips.slice(0,4).map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+
+    '<div class="callout"><b>溫馨提示：</b>雙人合盤屬傳統文化與娛樂參考，用來多一個角度了解彼此的節奏，並非科學預測。請勿以此作為擇偶、婚姻或分手等決定的依據；真正的相處，仍然看日常的尊重、溝通和行動。</div>'+
+    '<details class="fold"><summary>專業詳情：合沖清單與計分方法</summary>'+
+    '<p class="note">計分方法：互補指數＝用神互補 48%（雙向計算對方五行分佈補不補到自己喜用，並看對方日主與月令）＋相處節奏 20%（兩個日主與兩個日支）＋合拍訊號 20%（兩盤干支合沖，日柱權重最高，刑害低權重）＋餓命趣味標籤 12%。分數只比較傳統結構，不作婚姻或分手斷言。</p>'+
+    '<p class="note">'+[A,B].map(function(p){
+      return esc(p.name)+"：日主"+STEMS[p.c.me]+ELS[p.c.meEl]+"，"+p.a.level+"，喜用"+p.a.xi.map(function(e){return ELS[e];}).join("、")+
+        (p.a.ji.length?"，較忌"+p.a.ji.map(function(e){return ELS[e];}).join("、"):"")+
+        "；五行 "+[0,1,2,3,4].map(function(e){return ELS[e]+" "+Math.round(compatPct(p.a,e))+"%";}).join("、")+
+        "；"+p.hungry.n;
+    }).join("<br>")+'</p>'+
+    (cross.length?'<h3 class="sub">兩盤干支合沖</h3><ul class="plain">'+
+      cross.map(function(x){return "<li>"+esc(x.t)+"。</li>";}).join("")+'</ul>'
+      :'<p class="note">兩盤未見明顯的干支合沖。</p>')+
+    '<p class="note">合化與否要看月令與全局條件，本頁只記錄相合，不強行斷定化氣；沖主變動、合主牽絆，吉凶仍要配合各自的喜用與人生階段再看。</p>'+
+    '</details></div>';
+}
+
 /* ---------- 星盤圖案與表單 ---------- */
 (function(){
   var g=document.getElementById("compass-branches"), dots=document.getElementById("compass-dots"), s="", d="";
@@ -2306,12 +2738,13 @@ function render(c){
 })();
 
 
-/* ---------- 底部導航：首頁／命盤／運勢／我的 ---------- */
-var hasChart=false;
+/* ---------- 底部導航：首頁／命盤／運勢／合盤／我的 ---------- */
+var hasChart=false, lastInp=null;
 var VIEW_SECTIONS={
   home:["hero","s-input"],
   chart:["s-chart","s-read","s-pattern","s-luck"],
   fortune:["s-today"],
+  compat:["s-compat"],
   me:["s-habit","s-life"]
 };
 /* 未排盤時各頁的完整版面：內容須按出生資料推算，故先列明排盤後會顯示的項目，不填入任何虛構干支或分數。 */
@@ -2360,17 +2793,26 @@ function emptyPageHTML(view){
     '</div>'+cta;
 }
 function showView(view){
-  var all=["hero","s-input","s-chart","s-read","s-pattern","s-luck","s-today","s-habit","s-life"];
+  var all=["hero","s-input","s-chart","s-read","s-pattern","s-luck","s-today","s-compat","s-habit","s-life"];
   all.forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
     var show=VIEW_SECTIONS[view].indexOf(id)>=0;
-    if(id!=="hero"&&id!=="s-input"&&!hasChart) show=false;
+    if(id!=="hero"&&id!=="s-input"&&id!=="s-compat"&&!hasChart) show=false;
     el.style.display=show?"":"none";
   });
   document.getElementById("results").style.display=hasChart?"block":"none";
   document.getElementById("chips").style.display=(view==="chart"&&hasChart)?"flex":"none";
+  if(view==="compat"&&lastInp&&!document.getElementById("c1-date").value){
+    document.getElementById("c1-date").value=lastInp.date;
+    document.getElementById("c1-time").value=lastInp.time||"";
+    document.getElementById("c1-time").disabled=!!lastInp.noTime;
+    document.getElementById("c1-notime").checked=!!lastInp.noTime;
+    document.getElementById("c1-gender").value=lastInp.gender;
+    document.getElementById("c1-tz").value=String(lastInp.tz);
+    document.getElementById("compat-zi").value=String(lastInp.zi);
+  }
   var empty=document.getElementById("empty-state");
-  empty.hidden=!(view!=="home"&&!hasChart);
+  empty.hidden=!(view!=="home"&&view!=="compat"&&!hasChart);
   if(!empty.hidden) empty.innerHTML=emptyPageHTML(view);
   Array.prototype.forEach.call(document.querySelectorAll(".bottom-nav button"),function(b){
     if(b.getAttribute("data-view")===view) b.setAttribute("aria-current","page");
@@ -2434,15 +2876,67 @@ form.addEventListener("submit",function(e){
   err.textContent=msg; err.style.display=msg?"block":"none";
   if(msg) return;
   render(buildChart(inp));
-  hasChart=true;
+  hasChart=true; lastInp=inp;
   showView("chart");
 });
 document.getElementById("clear").addEventListener("click",function(){
   form.reset(); document.getElementById("time").disabled=false;
   err.style.display="none";
-  hasChart=false;
+  hasChart=false; lastInp=null;
   [0,1,2,3].forEach(function(i){ document.getElementById("wheel-"+i).textContent=""; });
   showView("home");
+});
+
+/* 雙人合盤表單 */
+["c1","c2"].forEach(function(k){
+  document.getElementById(k+"-notime").addEventListener("change",function(e){
+    document.getElementById(k+"-time").disabled=e.target.checked;
+  });
+});
+var compatForm=document.getElementById("compat-form"), compatErr=document.getElementById("compat-err");
+compatForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  var zi=Number(document.getElementById("compat-zi").value);
+  function readPerson(k,fallback){
+    return {
+      name:document.getElementById(k+"-name").value.trim()||fallback,
+      inp:{
+        date:document.getElementById(k+"-date").value,
+        time:document.getElementById(k+"-time").value,
+        noTime:document.getElementById(k+"-notime").checked,
+        gender:document.getElementById(k+"-gender").value,
+        place:"",
+        tz:Number(document.getElementById(k+"-tz").value),
+        zi:zi
+      }
+    };
+  }
+  var raw=[readPerson("c1","你"),readPerson("c2","對方")], labels=["你","對方"], msg="";
+  raw.forEach(function(r,i){
+    if(msg) return;
+    if(!r.inp.date) msg="請輸入"+labels[i]+"的出生日期。";
+    else if(!r.inp.noTime&&!r.inp.time) msg="請輸入"+labels[i]+"的出生時間，或勾選「不知道出生時間」。";
+    else{
+      var y=Number(r.inp.date.split("-")[0]);
+      if(y<1900||y>2100) msg=labels[i]+"的出生年份須在 1900 至 2100 年之間。";
+    }
+  });
+  compatErr.textContent=msg; compatErr.style.display=msg?"block":"none";
+  if(msg) return;
+  var people=raw.map(function(r){
+    var c=buildChart(r.inp);
+    return {name:r.name,c:c,a:analyse(c),hungry:hungryOf(r.inp.date)};
+  });
+  var out=document.getElementById("compat-results");
+  out.innerHTML=compatHTML(people[0],people[1]);
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("compat-clear").addEventListener("click",function(){
+  compatForm.reset();
+  document.getElementById("c1-time").disabled=false;
+  document.getElementById("c2-time").disabled=false;
+  compatErr.style.display="none";
+  document.getElementById("compat-results").innerHTML="";
 });
 </script>
 
