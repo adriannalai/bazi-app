@@ -1660,5 +1660,40 @@ document.getElementById("clear").addEventListener("click",function(){
   showView("home");
 });
 </script>
+
+<style>
+#auth-bar{position:fixed;top:12px;right:12px;z-index:60;display:flex;gap:8px;align-items:center;background:rgba(18,24,41,.82);border:1px solid rgba(143,162,255,.35);border-radius:12px;padding:6px 8px;backdrop-filter:blur(8px);color:#EAF0FF;font-size:13px;max-width:78vw}
+#auth-bar button{min-height:36px;border-radius:10px;border:1px solid rgba(143,162,255,.5);background:linear-gradient(135deg,#5b7cff,#8FA2FF);color:#fff;padding:6px 12px;cursor:pointer}
+#auth-bar button.ghost{background:transparent;color:#EAF0FF}
+#auth-status{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+</style>
+<div id="auth-bar"><span id="auth-status">未登入</span><button type="button" id="auth-login">Google 登入保存</button><button type="button" id="auth-logout" class="ghost" hidden>登出</button><button type="button" id="auth-delete" class="ghost" hidden>刪除雲端資料</button></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDTTj4AexZsXAEUqPwYmH5QNllFcxCtO6I",authDomain:"bazi-app-f769a.firebaseapp.com",projectId:"bazi-app-f769a",storageBucket:"bazi-app-f769a.firebasestorage.app",messagingSenderId:"678631059858",appId:"1:678631059858:web:18ef94cd088b9cb826d14b"};
+const statusEl=document.getElementById('auth-status'),loginBtn=document.getElementById('auth-login'),logoutBtn=document.getElementById('auth-logout'),deleteBtn=document.getElementById('auth-delete');
+let auth,db,user=null,saveTimer=null,loading=false;
+try{
+  const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
+  getRedirectResult(auth).catch(()=>{});
+}catch(e){ statusEl.textContent='登入暫時不可用'; loginBtn.disabled=true; }
+const fields=['date','time','gender','place','tz','zi'];
+function collect(){const d={};fields.forEach(id=>{const el=document.getElementById(id);if(el)d[id]=el.value;});d.notime=document.getElementById('notime').checked;d.habits=[...document.querySelectorAll('.habit[aria-pressed="true"] b')].map(b=>b.textContent);return d;}
+async function save(){ if(!user||loading)return; try{await setDoc(doc(db,'users',user.uid),{...collect(),updatedAt:serverTimestamp()},{merge:true});statusEl.textContent=(user.displayName||user.email)+' · 已保存';}catch(e){statusEl.textContent='保存失敗，請稍後再試';} }
+function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,800);}
+async function load(){ if(!user)return; loading=true; try{const snap=await getDoc(doc(db,'users',user.uid)); if(snap.exists()){const d=snap.data();fields.forEach(id=>{const el=document.getElementById(id);if(el&&d[id]!=null)el.value=d[id];});const nt=document.getElementById('notime');nt.checked=!!d.notime;document.getElementById('time').disabled=nt.checked; if(d.date){document.getElementById('form').requestSubmit(); setTimeout(()=>{if(Array.isArray(d.habits))document.querySelectorAll('.habit').forEach(b=>{const t=b.querySelector('b')?.textContent;const on=d.habits.includes(t);b.setAttribute('aria-pressed',String(on));const box=b.querySelector('.box');if(box)box.textContent=on?'✓':'';});},300);} statusEl.textContent=(user.displayName||user.email)+' · 已載入';}}catch(e){statusEl.textContent='載入失敗';} loading=false; }
+if(auth){
+  onAuthStateChanged(auth,async u=>{user=u;loginBtn.hidden=!!u;logoutBtn.hidden=!u;deleteBtn.hidden=!u;statusEl.textContent=u?(u.displayName||u.email):'未登入';if(u)await load();});
+  loginBtn.addEventListener('click',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){try{await signInWithRedirect(auth,new GoogleAuthProvider());}catch(_){statusEl.textContent='登入失敗，請再試';}}});
+  logoutBtn.addEventListener('click',()=>signOut(auth));
+  deleteBtn.addEventListener('click',async()=>{if(user&&confirm('確定刪除雲端保存的資料？')){await deleteDoc(doc(db,'users',user.uid));statusEl.textContent='雲端資料已刪除';}});
+  document.addEventListener('change',e=>{if(fields.includes(e.target.id)||e.target.id==='notime')queueSave();});
+  document.addEventListener('click',e=>{if(e.target.closest('.habit'))setTimeout(queueSave,50);});
+  document.getElementById('form').addEventListener('submit',()=>setTimeout(queueSave,100));
+  const priv=document.querySelector('.privacy'); if(priv)priv.textContent='未登入時，所有計算均在本機瀏覽器內完成，出生資料不會上傳。登入 Google 後，出生資料與習慣標記會保存於雲端，只有你的帳戶可以讀寫，並可隨時刪除。';
+}
+</script>
 </body>
 </html>
