@@ -797,6 +797,14 @@
     <div class="sec-head"><span class="no">起盤</span><h2 id="h-input">出生資料</h2></div>
     <form id="form" novalidate>
       <label class="f"><span>出生日期（西曆）</span><input type="date" id="date" min="1900-01-01" max="2100-12-31" required></label>
+      <label class="f"><span>或直接輸入日期（例如 1994-12-07）</span><input type="text" id="date-text" placeholder="年-月-日，例如 1994-12-07" inputmode="numeric" autocomplete="off"></label>
+<script>
+(function(){var d=document.getElementById('date'),t=document.getElementById('date-text');if(!d||!t)return;
+d.addEventListener('change',function(){t.value=d.value;});
+t.addEventListener('input',function(){var v=t.value.trim().replace(/[\/\.]/g,'-');var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m){var iso=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');d.value=iso;d.dispatchEvent(new Event('change',{bubbles:true}));}});
+var f=document.getElementById('form');if(f)f.addEventListener('submit',function(){if(t.value&&!d.value){t.dispatchEvent(new Event('input',{bubbles:true}));}},true);
+})();
+</script>
       <label class="f"><span>出生時間</span><input type="time" id="time"></label>
       <label class="f"><span>性別（大運順逆之用）</span>
         <select id="gender"><option value="f">女</option><option value="m">男</option></select></label>
