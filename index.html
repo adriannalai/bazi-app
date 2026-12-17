@@ -3295,7 +3295,7 @@ d.style.position='absolute';d.style.right='0';d.style.top='0';d.style.opacity='0
 wrap.insertBefore(t,d);wrap.appendChild(btn);
 btn.addEventListener('click',function(){try{d.showPicker();}catch(e){d.focus();d.click();}});
 d.addEventListener('change',function(){if(d.value)t.value=d.value;});
-function sync(){var v=t.value.trim().replace(/[\/\.]/g,'-');var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m){d.value=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');}}
+function sync(){var v=t.value.trim().replace(/[\/\.\s]/g,'-').replace(/年/g,'-').replace(/月/g,'-').replace(/日/g,'');var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)||v.match(/^(\d{4})(\d{2})(\d{2})$/);if(m){d.value=m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');}}
 t.addEventListener('input',sync);t.addEventListener('blur',function(){sync();if(d.value)t.value=d.value;});
 var f=d.closest('form');if(f)f.addEventListener('submit',sync,true);
 });})();
