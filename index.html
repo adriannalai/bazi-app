@@ -3289,7 +3289,7 @@ t.addEventListener('input',function(){var v=t.value.trim().replace(/[\/\.]/g,'-'
 <script>
 (function(){['date','c1-date','c2-date'].forEach(function(id){var d=document.getElementById(id);if(!d||d.dataset.enhanced)return;d.dataset.enhanced='1';
 var wrap=document.createElement('span');wrap.className='date-wrap';d.parentNode.insertBefore(wrap,d);wrap.appendChild(d);
-var t=document.createElement('input');t.type='text';t.id=id+'-text';t.placeholder='年-月-日，可打字或撳右邊揀';t.inputMode='numeric';t.autocomplete='off';t.value=d.value||'';
+var t=document.createElement('input');t.type='text';t.id=id+'-text';t.placeholder='年-月-日';t.inputMode='numeric';t.autocomplete='off';t.value=d.value||'';
 var btn=document.createElement('button');btn.type='button';btn.className='date-cal';btn.textContent='📅';btn.setAttribute('aria-label','揀日期');
 d.style.position='absolute';d.style.right='0';d.style.top='0';d.style.opacity='0.01';d.style.width='52px';d.style.height='100%';d.style.zIndex='3';d.style.cursor='pointer';d.removeAttribute('required');
 wrap.insertBefore(t,d);wrap.appendChild(btn);
