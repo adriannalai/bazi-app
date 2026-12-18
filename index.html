@@ -661,7 +661,24 @@
   }
 
   /* 雙人合盤 */
-  .bottom-nav{grid-template-columns:repeat(5,1fr)}
+  .bottom-nav{grid-template-columns:repeat(6,1fr)}
+  .bottom-nav button{font-size:12px!important;letter-spacing:.02em!important;text-indent:0!important;padding-left:2px;padding-right:2px}
+  .bottom-nav button svg{width:22px;height:22px}
+  .key-box{border:1.5px solid rgba(255,209,102,.85)!important;background:linear-gradient(160deg,rgba(255,209,102,.16),rgba(18,24,41,.88) 58%)!important;box-shadow:0 0 0 1px rgba(255,243,207,.12),0 14px 34px rgba(0,0,0,.35);border-radius:16px;padding:18px}
+  .key-box b:first-child{color:#FFD166}
+  .layer-grid{display:grid;gap:12px;margin:14px 0}
+  .layer-card{border:1px solid rgba(232,197,122,.45);border-radius:16px;padding:16px 18px;background:rgba(18,24,41,.72)}
+  .layer-card h3{color:#F1D79B;margin:0 0 8px;font-size:18px}
+  .layer-card p{margin:6px 0;line-height:1.85}
+  .layer-card .do{color:#CDEBD8}
+  .tag-cards{display:grid;gap:10px;margin:12px 0}
+  .tag-card{border-left:3px solid #FFD166;border-radius:12px;padding:12px 14px;background:rgba(255,209,102,.07);line-height:1.8}
+  .tag-card b{color:#F1D79B}
+  .ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  .ask-btn{min-height:52px;border-radius:14px;border:1px solid rgba(232,197,122,.65);background:linear-gradient(160deg,rgba(38,32,78,.85),rgba(10,13,32,.92));color:#F7EFDB;font-family:var(--serif);font-size:15px;padding:10px;cursor:pointer}
+  .ask-btn:active,.ask-btn[aria-pressed="true"]{background:linear-gradient(160deg,rgba(255,209,102,.32),rgba(38,32,78,.92));border-color:#FFD166}
+  .ask-answer{margin-top:14px}
+  @media(max-width:380px){.ask-grid{grid-template-columns:1fr}.bottom-nav button{font-size:11.5px!important}}
   .bottom-nav button{letter-spacing:.08em;text-indent:.08em;font-size:13px}
   #s-compat{background:none;border:0;box-shadow:none;padding:4px 0;-webkit-backdrop-filter:none;backdrop-filter:none}
   #s-compat::before{display:none}
@@ -922,6 +939,12 @@
     <div id="compat-results" aria-live="polite"></div>
   </section>
 
+  <section class="panel" id="s-ask" aria-labelledby="h-ask">
+    <div class="page-head"><h2 class="gold-title" id="h-ask">問事</h2><p>按你的命盤回答</p>
+      <div class="orn-divider" aria-hidden="true"><span>✦</span></div></div>
+    <div id="ask-body"></div>
+  </section>
+
   <footer>
     <p><strong>免責聲明：</strong>本頁內容屬傳統文化與娛樂參考，旨在提供自我反思的角度，並非科學預測。命理說法未經科學驗證，請勿以此作為醫療、投資、婚姻或其他重大決定的依據；如有需要，請諮詢相關專業人士。</p>
     <p>計算說明：節氣時刻以太陽視黃經公式實算（誤差約數分鐘）；未作真太陽時與夏令時間修正。如出生時刻非常接近節氣交界或子時，排盤結果可能因流派取捨而有所不同。</p>
@@ -933,6 +956,7 @@
   <button type="button" data-view="chart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="4" ry="8.5"/><path d="M3.5 12h17M5.2 7h13.6M5.2 17h13.6"/></svg>命盤</button>
   <button type="button" data-view="fortune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 15.5A8 8 0 1 1 8.5 5a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M18.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg>運勢</button>
   <button type="button" data-view="compat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/><path d="M12 9.2l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg>合盤</button>
+  <button type="button" data-view="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v11H9l-4 4Z"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.4 2.4c-.8.3-.9.8-.9 1.6"/><circle cx="12" cy="15.8" r=".4" fill="currentColor"/></svg>問事</button>
   <button type="button" data-view="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.8-3.4 4.2-5 7-5s5.2 1.6 7 5"/></svg>我的</button>
 </nav>
 
@@ -1776,28 +1800,43 @@ function plainPatternNote(name){
   return "這是傳統的歸類名稱，只用來概括命盤的整體結構，不代表好壞。";
 }
 var PLAIN_SHENSHA={
-"天乙貴人":"容易得到別人幫助的標籤","紅艷":"感情和吸引力方面的傳統標籤",
-"祿神":"自己有根基、能靠自己做事的標籤","文昌":"學習和文書方面的標籤",
-"詞館":"說話和表達方面的標籤","羊刃":"自主力量較強的標籤，吉凶要看整體平衡",
-"金輿祿":"傳統的輔助標籤","福星貴人":"傳統的輔助標籤","天廚貴人":"傳統的輔助標籤",
-"國印貴人":"正式事務方面的標籤","將星":"承擔和組織事情的標籤",
-"驛馬":"走動、出行和環境轉變的標籤","華蓋":"藝術、鑽研和喜歡獨處的標籤",
-"紅鸞":"喜慶和感情方面的傳統標籤","咸池（桃花）":"社交緣和吸引力的標籤",
-"天喜":"喜事和開朗心情的傳統標籤","孤辰":"較獨立、喜歡自己空間的標籤",
-"寡宿":"較安靜內斂的標籤","亡神":"人際和說話宜多留意的標籤",
-"囚獄":"容易感到受束縛的傳統標籤，只作提醒","劫煞":"做事較進取、也要防太急的標籤",
-"五富":"金錢資源方面的傳統標籤","毛頭（消費）":"消費宜節制的提醒",
-"大耗":"消費宜節制的提醒","天醫":"助人和鑽研方面的標籤",
-"空亡":"某些事情較難落實的低權重標籤"};
+"天乙貴人":"生活上容易在卡關時有人提點、介紹機會或替你說一句話",
+"紅艷":"容易給人留下印象，說話和打扮較容易被留意",
+"祿神":"較能靠自己的本事站穩，不喜歡事事求人",
+"文昌":"讀書、寫字、考試或整理文件時較容易進入狀態",
+"詞館":"說話、教學、寫作或匯報時較容易把意思講清楚",
+"羊刃":"主意強、行動快，急起來容易說話太直或不肯退讓",
+"金輿祿":"出門、交通或日常用品方面，較容易得到方便和照顧",
+"福星貴人":"小事上常有順手的時候，容易遇到願意幫忙的人",
+"天廚貴人":"對食物較有興趣，也容易用一餐飯拉近和別人的關係",
+"國印貴人":"處理正式文件、證書、合約時較容易得到認可",
+"將星":"一群人做事時，容易自然被推去安排分工或作決定",
+"驛馬":"生活較多走動、轉換環境，出差、搬遷或換工作節奏較常見",
+"華蓋":"喜歡鑽研興趣，獨處時反而最能想通事情",
+"紅鸞":"心情和人緣較容易熱鬧起來，喜慶場合容易被邀請",
+"咸池（桃花）":"社交場合較容易吸引別人注意，也容易被熱鬧氣氛帶動",
+"天喜":"開心事較容易被看見，適合分享好消息",
+"孤辰":"需要自己的空間，不喜歡被太多人圍著問",
+"寡宿":"性格較安靜，喜歡慢慢觀察，不急著表態",
+"亡神":"說話容易無心傷人，或在人際小事上起誤會",
+"囚獄":"容易覺得被規則、責任或別人的期望綁住，只作提醒",
+"劫煞":"做事進取、反應快，但太急時容易和人爭先",
+"五富":"較容易接觸到資源和機會，重點在怎樣守住",
+"毛頭（消費）":"買東西時容易一時心動，適合先停一停再付款",
+"大耗":"大額消費或替人花錢前宜先算清楚",
+"天醫":"容易對照顧別人、健康知識或助人工作有興趣，不作醫療判斷",
+"空亡":"有些計劃容易拖延或落空，宜預留後備方案，屬低權重提醒"};
 function plainShenshaHits(c,a){
-  var ps=present(c), out=[];
+  var ps=present(c), out=[], seen={};
   shenshaTable(c).forEach(function(x){
     x.bs.forEach(function(b){
-      if(!ps.some(function(q){return q.b===b;})) return;
+      if(seen[x.n]||!ps.some(function(q){return q.b===b;})) return;
+      seen[x.n]=1;
       var el=BRANCH_EL[b];
-      var note=a.xi.indexOf(el)>=0?"它所屬的力量正是你需要的，傳統上影響較明顯":
-               a.ji.indexOf(el)>=0?"它所屬的力量不是你最需要的，作用較弱，不必太在意":"作用中性";
-      out.push("<b>"+x.n+"</b>——"+(PLAIN_SHENSHA[x.n]||"傳統標籤")+"；"+note+"。");
+      var note=a.xi.indexOf(el)>=0?"這正是你需要的力量，所以日常生活中較容易被看見，值得主動運用":
+               a.ji.indexOf(el)>=0?"這不是你最需要的力量，表現通常較弱，知道便可，不必放大":
+               "作用較平穩，會在合適場合自然出現";
+      out.push('<div class="tag-card"><b>'+x.n+'</b>——'+(PLAIN_SHENSHA[x.n]||"傳統標籤，日常表現要配合整體命盤看")+'。'+note+'。</div>');
     });
   });
   return out;
@@ -1924,8 +1963,153 @@ function lotusSVG(){
 
 
 /* ---------- 呈現 ---------- */
+/* ---------- 逐層拆解與問事（按命盤即時生成，不用外部 AI） ---------- */
+function godCounts(c){
+  var counts={};
+  c.pillars.forEach(function(p,i){ if(p.none)return;
+    if(i!==2){var g=tenGod(c.me,p.s);counts[g]=(counts[g]||0)+1;}
+    HIDDEN[p.b].forEach(function(h){var g=tenGod(c.me,h);counts[g]=(counts[g]||0)+1;});
+  });
+  return counts;
+}
+function elNames(list){return list.map(function(e){return ELS[e];}).join("、")||"未見明顯項目";}
+function currentLuckOf(luck,age){var cur=null;luck.list.forEach(function(L){if(age>=L.age&&age<L.age+10)cur=L;});return cur;}
+function yearGZ(y){return {s:mod(y-4,10),b:mod(y-4,12)};}
+function toneWord(c,a,s,b){return plainTone(toneOf(c,a,s,b));}
+function layeredReadingHTML(c,a,luck,thisYear,birthYear,patName,elOrder){
+  var counts=godCounts(c), age=thisYear-birthYear, cur=currentLuckOf(luck,age);
+  var yg=yearGZ(thisYear), spouseEl=BRANCH_EL[c.pillars[2].b];
+  var express=(counts["食神"]||0)+(counts["傷官"]||0);
+  var duty=(counts["正官"]||0)+(counts["七殺"]||0);
+  var learn=(counts["正印"]||0)+(counts["偏印"]||0);
+  var money=(counts["正財"]||0)+(counts["偏財"]||0);
+  var self=(counts["比肩"]||0)+(counts["劫財"]||0);
+  var pers=PLAIN_STEM[c.me]+"。"+plainLevelText(a.level)+
+    (self>=3?"你自主的一面較明顯，遇事喜歡自己先想清楚，不太喜歡被人催促。":
+     learn>=3?"你較重視理解和準備，想通了才行動，學習和休息對你特別重要。":
+     express>=3?"你的想法需要出口，說出來、寫出來或做出作品，狀態會明顯較好。":
+     duty>=3?"你對責任和規矩較敏感，做事喜歡有清楚標準。":
+     money>=3?"你較重視實際成果，做事會自然想：這件事有甚麼用、值不值得。":
+     "你的性格不是單一一面，會按場合調整，重點是找到適合自己的節奏。");
+  var love="代表親密關係的位置（配偶宮，即日柱地支）屬"+ELS[spouseEl]+"，在你命盤裡代表"+plainRel(c.meEl,spouseEl)+"。"+
+    (a.xi.indexOf(spouseEl)>=0?"這種力量正是你需要的，相處時若對方能給你這種感覺，你會較安心，也較願意打開自己。":
+     a.ji.indexOf(spouseEl)>=0?"這種力量不是你最需要的，相處時容易在節奏和期望上磨合，宜早一點講清楚需要，不要靠猜。":
+     "這種力量作用較平穩，相處好壞更取決於溝通和生活安排。")+
+    "這只講相處模式，不斷言婚姻結果。";
+  var career="事業上，"+(duty>=3?"責任和正式身份是較突出的主題，適合有清楚職責和標準的環境。":
+      express>=3?"表達和創作是較突出的主題，適合把技能做成看得見的成果。":
+      learn>=3?"學習和專業知識是較突出的主題，適合靠專長慢慢累積位置。":
+      money>=3?"實際成果和資源運用是較突出的主題，適合接觸市場、客戶或數字。":
+      self>=3?"自主和同輩合作是較突出的主題，適合能自己作主、同時有人互相配合的環境。":
+      "你適合先看環境是否配合你最需要的"+elNames(a.xi)+"，再決定方向。")+
+    "財運方面只看結構：金錢所屬的"+ELS[a.wealth]+"是"+(a.xi.indexOf(a.wealth)>=0?"你需要的力量，機會來時較容易接得住，仍要靠預算和儲蓄守住。":
+      a.ji.indexOf(a.wealth)>=0?"你不宜再加太多的力量，錢銀往來宜守預算，避免衝動和替人擔保。":
+      "作用較平穩，適合靠穩定收入和定期儲蓄慢慢累積。")+"這不是投資建議。";
+  var recent=cur?("你現在約"+age+"歲，正走"+STEMS[cur.s]+BRANCHES[cur.b]+"這十年（大運，即十年一個人生階段），整體屬「"+toneWord(c,a,cur.s,cur.b)+"」。"+
+      "今年是"+STEMS[yg.s]+BRANCHES[yg.b]+"年（流年，即今年的影響），屬「"+toneWord(c,a,yg.s,yg.b)+"」。"+
+      (toneOf(c,a,yg.s,yg.b).cls==="good"?"今年較適合主動推進想做的事，把計劃落實。":
+       toneOf(c,a,yg.s,yg.b).cls==="warn"?"今年宜先守好基本盤，重要決定多留一點時間核對，不必急著證明自己。":
+       "今年節奏較平穩，適合按計劃一步一步做，累積成果。"))
+    :"今年是"+STEMS[yg.s]+BRANCHES[yg.b]+"年，屬「"+toneWord(c,a,yg.s,yg.b)+"」，適合按自己的節奏安排。";
+  function card(no,title,body,doText){
+    return '<div class="layer-card"><h3>'+no+' '+title+'</h3><p>'+body+'</p><p class="do"><b>可以怎樣做：</b>'+doText+'</p></div>';
+  }
+  return '<h3 class="sub">逐層看你自己</h3>'+
+    '<p class="sec-sub">先講人話，再講理由。專業詞第一次出現會用括號解釋，不必背誦。</p>'+
+    '<div class="layer-grid">'+
+    card("一","你的性格",pers,"多用"+elNames(a.xi)+"帶來的狀態："+a.xi.map(function(e){return PLAIN_EL_DO[e];}).join("；")+"。")+
+    card("二","你的感情模式",love,"有需要就直接說清楚，同時給對方回應的空間；不要在疲倦時討論最敏感的話題。")+
+    card("三","你的事業與財運",career,"先把技能和成果做得看得見，錢銀決定先寫下預算和退路，再行動。")+
+    card("四","最近的你",recent,"把今年最重要的一件事排在前面，其餘按輕重緩急處理。")+
+    '</div>';
+}
+var ASK_QUESTIONS=[
+ ["work","我適合甚麼工作？"],["love","今年感情怎樣？"],["money","我的財運怎樣？"],
+ ["change","甚麼時候適合轉工？"],["health","健康要注意甚麼？"],["months","今年哪幾個月最順？"],
+ ["people","怎樣和身邊人相處較好？"],["now","我現在應該衝還是等？"],["learn","我適合學甚麼？"]
+];
+function askAnswer(key){
+  var c=lastChart,a=lastAnalysis,luck=lastLuck;
+  if(!c||!a||!luck) return "";
+  var now=new Date(), y=now.getFullYear(), birthYear=Number(c.inp.date.split("-")[0]), age=y-birthYear;
+  var cur=currentLuckOf(luck,age), yg=yearGZ(y), counts=godCounts(c);
+  var head='<div class="callout key-box ask-answer"><b>重點答案：</b>';
+  var foot='<p class="note">以上按你的命盤即時生成，只供傳統文化娛樂和自我反思參考，不斷言婚姻、健康或投資結果；重要決定請按現實情況判斷，必要時諮詢專業人士。</p></div>';
+  var body="";
+  if(key==="work"){
+    body="你最需要的力量是"+elNames(a.xi)+"，代表"+a.xi.map(function(e){return PLAIN_EL[e];}).join("、")+"。"+
+    "工作環境若能給你這些，你通常會做得較順、較持久。"+
+    ((counts["食神"]||0)+(counts["傷官"]||0)>=3?"你的表達和創作傾向較明顯，適合教學、寫作、設計、表演、內容製作或需要提出想法的工作。":
+     (counts["正官"]||0)+(counts["七殺"]||0)>=3?"你對責任和標準較敏感，適合制度清楚、職責分明的工作，也適合管理或專業崗位。":
+     (counts["正印"]||0)+(counts["偏印"]||0)>=3?"你的學習和鑽研傾向較明顯，適合研究、教育、顧問或需要專業知識的工作。":
+     (counts["正財"]||0)+(counts["偏財"]||0)>=3?"你較重視實際成果，適合接觸客戶、市場、數字或資源運用的工作。":
+     "你適合先試做短期項目，看自己在哪種環境最有精神，再定長遠方向。")+
+    "避開長期令你失衡的環境："+(a.ji.length?elNames(a.ji)+"太重的氛圍容易令你疲倦。":"暫時未見特別要避開的一邊。");
+  }else if(key==="love"){
+    var spouseEl=BRANCH_EL[c.pillars[2].b];
+    body="今年"+STEMS[yg.s]+BRANCHES[yg.b]+"年，感情節奏屬「"+toneWord(c,a,yg.s,yg.b)+"」。"+
+    "你較容易被能給你"+PLAIN_EL[a.xi[0]]+"感覺的人吸引；相處時最重要的是講清楚需要，不要靠對方猜。"+
+    (a.xi.indexOf(spouseEl)>=0?"代表親密關係的位置正配合你需要的力量，關係較容易令你安心。":
+     a.ji.indexOf(spouseEl)>=0?"代表親密關係的位置和你需要的力量不完全配合，容易在節奏上磨合，宜多留溝通時間。":
+     "代表親密關係的位置作用平穩，關係好壞更看日常相處。")+
+    "這不預測會否結婚或分手，只講今年適合怎樣相處。";
+  }else if(key==="money"){
+    body="金錢所屬的力量是"+ELS[a.wealth]+"，在你命盤裡是"+(a.xi.indexOf(a.wealth)>=0?"你需要的力量，機會來時較容易接得住":a.ji.indexOf(a.wealth)>=0?"你不宜再加太多的力量，錢銀往來要特別守預算":"作用較平穩，適合慢慢累積")+"。"+
+    "今年財運節奏屬「"+toneWord(c,a,yg.s,yg.b)+"」。"+"實際做法：先定每月儲蓄額，大額消費停一晚再決定，不替人擔保，不因一時心動借錢投資。這不是投資建議。";
+  }else if(key==="change"){
+    var lines=[];
+    for(var yy=y;yy<y+5;yy++){var g=yearGZ(yy);lines.push(yy+"年（"+STEMS[g.s]+BRANCHES[g.b]+"）屬「"+toneWord(c,a,g.s,g.b)+"」");}
+    body="先看大方向：你現在的十年階段"+(cur?"屬「"+toneWord(c,a,cur.s,cur.b)+"」":"未在列出的階段範圍")+"。未來五年節奏是："+lines.join("；")+"。"+
+    "較順手的年份適合主動爭取和轉換；宜放慢的年份適合先準備技能、儲蓄和後路，不必硬衝。轉工與否仍要看合約、收入和現實機會。";
+  }else if(key==="health"){
+    body="命盤只講生活節奏，不作醫療判斷。你最需要"+elNames(a.xi)+"帶來的狀態，日常可從"+a.xi.map(function(e){return PLAIN_EL_DO[e];}).join("；")+"開始。"+
+    "今年節奏屬「"+toneWord(c,a,yg.s,yg.b)+"」，更要留意睡眠、飲食和運動是否規律。如有身體不適，請及時求醫，不要依賴運勢說法。";
+  }else if(key==="months"){
+    var names=["正月（約2月）","二月（約3月）","三月（約4月）","四月（約5月）","五月（約6月）","六月（約7月）","七月（約8月）","八月（約9月）","九月（約10月）","十月（約11月）","十一月（約12月）","十二月（約1月）"];
+    var scored=[];
+    for(var i=0;i<12;i++){var mb=mod(2+i,12), ms=mod((yg.s%5)*2+2+i,10);
+      var t=toneOf(c,a,ms,mb); scored.push({n:names[i],gz:STEMS[ms]+BRANCHES[mb],cls:t.cls,word:plainTone(t)});}
+    var good=scored.filter(function(x){return x.cls==="good";});
+    var slow=scored.filter(function(x){return x.cls==="warn";});
+    body="今年較順手的月份："+(good.length?good.map(function(x){return x.n+"（"+x.gz+"）";}).join("、"):"未見特別突出的月份，宜平均用力")+"。"+
+    "宜放慢的月份："+(slow.length?slow.map(function(x){return x.n+"（"+x.gz+"）";}).join("、"):"未見特別需要放慢的月份")+"。"+
+    "月份以節令為界，所以寫約數；順手不代表事事順利，放慢也不代表壞，只是提醒節奏。";
+  }else if(key==="people"){
+    body="你自己的力量屬「"+plainLevelShort(a.level)+"」。"+plainLevelText(a.level)+
+    "和人相處時，較適合你的方式是：需要支援就早一點說，需要空間也直接講，不要累積到爆發才說。"+
+    ((counts["比肩"]||0)+(counts["劫財"]||0)>=3?"同輩和朋友對你影響較大，合作前先講清楚分工和錢銀。":
+     (counts["正印"]||0)+(counts["偏印"]||0)>=3?"長輩、老師或有經驗的人較容易幫到你，值得主動請教。":
+     "先找能給你"+PLAIN_EL[a.xi[0]]+"感覺的人合作，會較省力。");
+  }else if(key==="now"){
+    body="你現在的十年階段"+(cur?"（"+STEMS[cur.s]+BRANCHES[cur.b]+"）屬「"+toneWord(c,a,cur.s,cur.b)+"」":"")+"，今年屬「"+toneWord(c,a,yg.s,yg.b)+"」。"+
+    (toneOf(c,a,yg.s,yg.b).cls==="good"?"今年較適合衝一點：把想做的事排進日程，主動爭取機會。":
+     toneOf(c,a,yg.s,yg.b).cls==="warn"?"今年較適合先等一等、準備好：守住基本盤，累積技能和儲蓄，不必急著證明自己。":
+     "今年適合穩步推進：不用大衝，也不用停下，按計劃完成最重要的事。");
+  }else{
+    body="你最需要的力量是"+elNames(a.xi)+"，學習方向可先選能帶來"+a.xi.map(function(e){return PLAIN_EL[e];}).join("、")+"的內容。"+
+    ((counts["正印"]||0)+(counts["偏印"]||0)>=3?"你較適合系統學習和鑽研，選有完整課程、能慢慢深入的科目。":
+     (counts["食神"]||0)+(counts["傷官"]||0)>=3?"你較適合邊學邊做，選能產出作品、需要表達的技能。":
+     "先用一個月試學，看看自己是否持續有興趣，再決定投入多少。");
+  }
+  return head+body+foot;
+}
+function renderAsk(){
+  var box=document.getElementById("ask-body"); if(!box) return;
+  if(!lastChart){
+    box.innerHTML='<div class="callout key-box"><b>先排盤，再問事。</b>在首頁輸入出生日期與時間，答案便會按你的命盤即時生成。</div>'+
+      '<p style="text-align:center;margin-top:18px"><button class="btn-fortune" type="button" data-go-home>前往首頁排盤</button></p>';
+    return;
+  }
+  box.innerHTML='<p class="page-note">選一條問題，答案會按你的日主（代表你自己的字）、最需要的力量、十年階段和今年節奏即時生成。不用外部 AI，資料不會上傳。</p>'+
+    '<div class="ask-grid">'+ASK_QUESTIONS.map(function(q){
+      return '<button type="button" class="ask-btn" data-ask="'+q[0]+'" aria-pressed="false">'+q[1]+'</button>';
+    }).join("")+'</div><div id="ask-result" aria-live="polite"></div>';
+}
+
+var lastChart=null,lastAnalysis=null,lastLuck=null;
 function render(c){
   var a=analyse(c), luck=luckPillars(c), inp=c.inp;
+  lastChart=c; lastAnalysis=a; lastLuck=luck;
   var now=new Date(), thisYear=now.getFullYear();
   var birthYear=Number(inp.date.split("-")[0]);
 
@@ -1992,7 +2176,7 @@ function render(c){
     '<p class="page-note">「五行」就是木、火、土、金、水五種力量。下圖按你的命盤實算，顯示每種力量佔多少。</p>'+
     '<div class="elements-stage">'+elementStarSVG()+'<div class="el-cards">'+elCards+'</div></div>'+
     '<p class="element-cycle">相生：金生水 · 水生木 · 木生火 · 火生土 · 土生金<br>相剋：金剋木 · 木剋土 · 土剋水 · 水剋火 · 火剋金</p>'+
-    '<div class="callout"><b>一句話結論：</b>你的命盤裡'+ELS[elOrder[0]]+'最多（約 '+pcts[elOrder[0]]+'%），'+ELS[elOrder[4]]+'最少（約 '+pcts[elOrder[4]]+'%）。最多不等於最好，最少也不等於要立刻補；真正需要甚麼，要看下一部分整體是否平衡。</div>'+
+    '<div class="callout key-box"><b>重點結論：</b>你的命盤裡'+ELS[elOrder[0]]+'最多（約 '+pcts[elOrder[0]]+'%），'+ELS[elOrder[4]]+'最少（約 '+pcts[elOrder[4]]+'%）。最多不等於最好，最少也不等於要立刻補；真正需要甚麼，要看下一部分整體是否平衡。</div>'+
     '<details class="fold"><summary>專業詳情：藏干、十神與排盤依據</summary>'+
     '<p class="note">「藏干」是每個地支裡面藏著的其他力量；「十神」是其他字和你之間的關係名稱（例如代表學習、表達、資源或責任）；「月令」是出生月份的季節力量。</p>'+
     '<p class="note">'+meta+'</p><ul class="plain">'+pillarsPro+'</ul>'+
@@ -2013,7 +2197,7 @@ function render(c){
     '<div><div class="lab">最能幫助你</div><div class="tags" style="margin-top:7px">'+a.xi.map(function(e){return '<span class="tag">'+ELS[e]+'</span>';}).join("")+'</div></div>'+
     (a.ji.length?'<div><div class="lab">不宜再加太多</div><div class="tags" style="margin-top:7px">'+a.ji.map(function(e){return '<span class="tag dim">'+ELS[e]+'</span>';}).join("")+'</div></div>':"")+
     '</div>'+
-    '<div class="callout"><b>一句話結論：</b>'+PLAIN_STEM[c.me]+'。'+plainLevelText(a.level)+
+    '<div class="callout key-box"><b>重點結論：</b>'+PLAIN_STEM[c.me]+'。'+plainLevelText(a.level)+
     '最能幫助你回復平衡的是<b>'+a.xi.map(function(e){return ELS[e];}).join("、")+'</b>。</div>'+
     '<p class="plain-lead">幾個名詞先說清楚：<b>「喜用神」</b>就是最能幫助你回復平衡的力量；<b>「忌神」</b>是再增加便容易失衡的力量；<b>「調候」</b>是看出生季節太冷或太熱，需要怎樣調節。以下會盡量用日常說話，不必背名詞。</p>'+
     '<h3 class="sub">對你較有幫助的方向</h3><ul class="plain">'+
@@ -2054,9 +2238,10 @@ function render(c){
     '<div class="callout"><b>一句話結論：</b>你的整體類型是「'+patName+'」。'+plainPatternNote(patName)+
     '命盤裡最突出的力量是'+ELS[elOrder[0]]+'，代表'+plainRel(c.meEl,elOrder[0])+'。</div>'+
     '<h3 class="sub">你的傳統小標籤</h3>'+
-    (shenshaPlain.length?'<ul class="plain">'+shenshaPlain.map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>"
+    (shenshaPlain.length?'<div class="tag-cards">'+shenshaPlain.join("")+"</div>"
                          :'<p class="sec-sub">主要標籤未見落入你的命盤。</p>')+
     '<p class="note">有些名稱聽起來較古老甚至嚇人，其實只是傳統標籤，不必被名稱嚇倒；完整名單和查法在下面「專業詳情」。</p>'+
+    layeredReadingHTML(c,a,luck,thisYear,birthYear,patName,elOrder)+
     '<h3 class="sub">金錢與資源的結構</h3>'+
     '<p class="sec-sub">七個傳統檢查項目中，你具備 '+ws.filter(function(x){return x.ok;}).length+' 項。這只描述命盤結構，不預測收入，也不是投資建議。</p>'+
     (wealthHits.length?'<ul class="plain">'+wealthHits.map(function(x){return "<li>"+x+"。</li>";}).join("")+"</ul>"
@@ -2104,7 +2289,7 @@ function render(c){
   document.getElementById("s-luck").innerHTML =
     '<div class="sec-head"><span class="no">其四</span><h2>人生階段與未來十年</h2></div>'+
     '<p class="sec-sub">「大運」是每十年一個人生階段，定下大方向；「流年」是每一年的影響，像當年的天氣。卡上的兩個字只是該階段的傳統名稱，不用背誦。</p>'+
-    '<div class="callout"><b>一句話結論：</b>你約'+fmtAge(luck.startAge)+'開始第一個十年階段。'+nowText+'</div>'+
+    '<div class="callout key-box"><b>重點結論：</b>你約'+fmtAge(luck.startAge)+'開始第一個十年階段。'+nowText+'</div>'+
     '<p class="plain-lead">標籤怎樣看：<b>較順手</b>是該階段的力量和你需要的較配合；<b>宜放慢</b>是較不配合，適合穩守和留餘地，不是壞運的斷語；<b>平穩</b>是兩邊都有，按計劃行事便可。</p>'+
     '<div class="luck">'+luckHTML+'</div>'+
     '<h3 class="sub">未來十年，每一年怎樣</h3><p class="sec-sub">每一年以立春為新一年的開始。十年階段定大方向，單一年只是當年的變化，兩者一起看會較準確。</p>'+
@@ -2779,6 +2964,7 @@ var VIEW_SECTIONS={
   chart:["s-chart","s-read","s-pattern","s-luck"],
   fortune:["s-today"],
   compat:["s-compat"],
+  ask:["s-ask"],
   me:["s-habit","s-life"]
 };
 /* 未排盤時各頁的完整版面：內容須按出生資料推算，故先列明排盤後會顯示的項目，不填入任何虛構干支或分數。 */
@@ -2828,11 +3014,11 @@ function emptyPageHTML(view){
 }
 function showView(view){
   document.body.classList.toggle("home-view",view==="home");
-  var all=["hero","s-input","s-chart","s-read","s-pattern","s-luck","s-today","s-compat","s-habit","s-life"];
+  var all=["hero","s-input","s-chart","s-read","s-pattern","s-luck","s-today","s-compat","s-ask","s-habit","s-life"];
   all.forEach(function(id){
     var el=document.getElementById(id); if(!el) return;
     var show=VIEW_SECTIONS[view].indexOf(id)>=0;
-    if(id!=="hero"&&id!=="s-input"&&id!=="s-compat"&&!hasChart) show=false;
+    if(id!=="hero"&&id!=="s-input"&&id!=="s-compat"&&id!=="s-ask"&&!hasChart) show=false;
     el.style.display=show?"":"none";
   });
   document.getElementById("results").style.display=hasChart?"block":"none";
@@ -2847,12 +3033,13 @@ function showView(view){
     document.getElementById("compat-zi").value=String(lastInp.zi);
   }
   var empty=document.getElementById("empty-state");
-  empty.hidden=!(view!=="home"&&view!=="compat"&&!hasChart);
+  empty.hidden=!(view!=="home"&&view!=="compat"&&view!=="ask"&&!hasChart);
   if(!empty.hidden) empty.innerHTML=emptyPageHTML(view);
   Array.prototype.forEach.call(document.querySelectorAll(".bottom-nav button"),function(b){
     if(b.getAttribute("data-view")===view) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
+  if(view==="ask") renderAsk();
   window.scrollTo(0,0);
 }
 Array.prototype.forEach.call(document.querySelectorAll(".bottom-nav button"),function(b){
@@ -2890,6 +3077,13 @@ Array.prototype.forEach.call(document.querySelectorAll("#chips a"),function(a){
     if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
   });
 });
+document.getElementById("s-ask").addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  if(e.target.closest("[data-go-home]")){ goToInput(); return; }
+  var b=e.target.closest("[data-ask]"); if(!b) return;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ask]"),function(x){x.setAttribute("aria-pressed",String(x===b));});
+  document.getElementById("ask-result").innerHTML=askAnswer(b.getAttribute("data-ask"));
+});
 showView("home");
 var form=document.getElementById("form"), err=document.getElementById("err");
 document.getElementById("notime").addEventListener("change",function(e){
@@ -2919,7 +3113,7 @@ form.addEventListener("submit",function(e){
 document.getElementById("clear").addEventListener("click",function(){
   form.reset(); document.getElementById("time").disabled=false;
   err.style.display="none";
-  hasChart=false; lastInp=null;
+  hasChart=false; lastInp=null; lastChart=null; lastAnalysis=null; lastLuck=null;
   [0,1,2,3].forEach(function(i){ document.getElementById("wheel-"+i).textContent=""; });
   showView("home");
 });
