@@ -3731,7 +3731,7 @@ function init(){
   [["zh-Hant","繁體"],["zh-Hans","简体"],["en","EN"]].forEach(function(pair){
     var b=document.createElement("button");
     b.type="button";b.textContent=pair[1];b.setAttribute("data-lang",pair[0]);
-    b.addEventListener("click",function(){setLang(pair[0]);});
+    b.addEventListener("click",function(){var l=pair[0];var inEn=location.pathname.indexOf("/en/")===0||location.pathname==="/en";try{localStorage.setItem("yincan-lang",l);}catch(e){}if(l==="en"&&!inEn){location.href="/en/";return;}if(l!=="en"&&inEn){location.href="/";return;}setLang(l);});
     bar.appendChild(b);
   });
   document.body.appendChild(bar);
