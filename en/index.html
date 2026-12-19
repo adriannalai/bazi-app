@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<script>try{localStorage.setItem("yincan-lang","en");}catch(e){}</script><link rel="canonical" href="https://yincanbazi.com/en/" /><link rel="alternate" hreflang="zh-Hant" href="https://yincanbazi.com/" /><link rel="alternate" hreflang="en" href="https://yincanbazi.com/en/" />
+<script>try{localStorage.setItem("yincan-lang","en");}catch(e){}</script><link rel="canonical" href="https://yincanbazi.com/en/" /><link rel="alternate" hreflang="zh-Hant" href="https://yincanbazi.com/" /><link rel="alternate" hreflang="zh-Hans" href="https://yincanbazi.com/sc/" /><link rel="alternate" hreflang="en" href="https://yincanbazi.com/en/" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
@@ -3732,7 +3732,7 @@ function init(){
   [["zh-Hant","繁體"],["zh-Hans","简体"],["en","EN"]].forEach(function(pair){
     var b=document.createElement("button");
     b.type="button";b.textContent=pair[1];b.setAttribute("data-lang",pair[0]);
-    b.addEventListener("click",function(){var l=pair[0];var inEn=location.pathname.indexOf("/en/")===0||location.pathname==="/en";try{localStorage.setItem("yincan-lang",l);}catch(e){}if(l==="en"&&!inEn){location.href="/en/";return;}if(l!=="en"&&inEn){location.href="/";return;}setLang(l);});
+    b.addEventListener("click",function(){var l=pair[0];var target=l==="en"?"/en/":(l==="zh-Hans"?"/sc/":"/");try{localStorage.setItem("yincan-lang",l);}catch(e){}var p=location.pathname;var here=(p.indexOf("/en/")===0||p==="/en")?"/en/":((p.indexOf("/sc/")===0||p==="/sc")?"/sc/":"/");if(target!==here){location.href=target;return;}setLang(l);});
     bar.appendChild(b);
   });
   document.body.appendChild(bar);
