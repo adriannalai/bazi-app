@@ -2303,7 +2303,7 @@ function render(c){
     .forEach(function(e,i){ if(i<pctRest) pcts[e]++; });
   var elCards=[0,1,2,3,4].map(function(e){
     return '<div class="el-card el-'+e+'"><div class="el-card-head"><span class="gem gem-'+e+'" aria-hidden="true"></span>'+
-      '<b>'+ELS[e]+'</b><span class="el-pct">'+pcts[e]+'%</span></div>'+
+      '<b>'+ELS[e]+'</b><span class="el-pct" data-count="'+pcts[e]+'" data-suffix="%">'+pcts[e]+'%</span></div>'+
       '<div class="el-track"><div class="el-fill" style="width:'+pcts[e]+'%;background:linear-gradient(90deg,'+EL_COLOR[e]+',#F0D28E)"></div></div></div>';
   }).join("");
   var elOrder=[0,1,2,3,4].sort(function(x,y){return a.sc[y]-a.sc[x];});
@@ -2536,7 +2536,7 @@ function render(c){
   var scoreBarsHTML=[0,2,1,3].map(function(i){
     return '<div class="score-bar"><span class="lab">'+CAT_ICONS[i]+fortuneCats[i].t+'</span>'+
       '<div class="score-track"><div class="score-fill" style="width:'+fortuneScores[i]+'%"></div></div>'+
-      '<span class="score-num">'+fortuneScores[i]+'</span></div>';
+      '<span class="score-num" data-count="'+fortuneScores[i]+'">'+fortuneScores[i]+'</span></div>';
   }).join("");
   var dailyQuote = tone3.cls==="good"
     ? "把心放穩，一步一步向前。<br>今天適合把重要的事，慢慢推進。"
@@ -2634,7 +2634,7 @@ function render(c){
     '<div class="orn-divider" aria-hidden="true"><span>✦</span></div>'+
     '<p class="day-line">今天對你來說整體'+(tone3.cls==="good"?"較順手，適合推進重要的事":tone3.cls==="warn"?"宜放慢，重要決定多核對一次":"平穩，按原定計劃行事便可")+'</p></div>'+
     '<div class="fortune-main"><h3>綜合運勢</h3>'+goldStarSVG("big-star")+
-    '<div class="overall-score" aria-label="綜合運勢 '+overallScore+' 分">'+overallScore+'<small>分</small></div>'+
+    '<div class="overall-score" aria-label="綜合運勢 '+overallScore+' 分"><span data-count="'+overallScore+'">'+overallScore+'</span><small>分</small></div>'+
     '<div class="score-bars">'+scoreBarsHTML+'</div></div>'+
     tongshengHTML(c.pillars[0].b,td)+
     '<div class="glass-card daily-quote"><h3>今日小語</h3>'+
@@ -2877,7 +2877,7 @@ function crossRelations(A,B){
 function compatBar(label,score){
   return '<div class="score-bar"><span class="lab">'+label+'</span>'+
     '<div class="score-track"><div class="score-fill" style="width:'+score+'%"></div></div>'+
-    '<span class="score-num">'+score+'</span></div>';
+    '<span class="score-num" data-count="'+score+'">'+score+'</span></div>';
 }
 function compatStarSVG(){
   return '<svg class="big-star" viewBox="0 0 100 100" aria-hidden="true">'+
@@ -3006,7 +3006,7 @@ function compatHTML(A,B){
         var pc=Math.round(compatPct(other.a,e));
         return '<div class="comp-el"><span class="c'+e+'">'+ELS[e]+'</span>'+
           '<div class="el-track"><div class="el-fill" style="width:'+pc+'%;background:linear-gradient(90deg,'+EL_COLOR[e]+',#F0D28E)"></div></div>'+
-          '<span class="pct">'+pc+'%</span></div>';
+          '<span class="pct" data-count="'+pc+'" data-suffix="%">'+pc+'%</span></div>';
       }).join("")+'</div></div>';
   }
   function spouseLine(p,star,pal){
@@ -3030,7 +3030,7 @@ function compatHTML(A,B){
     '，有關命盤只以年、月、日三柱計算；知道時間後重看一次，細節可能會有所不同。</p>':"";
 
   return '<div class="fortune-main compat-main"><h3>互補指數</h3>'+compatStarSVG()+
-    '<div class="overall-score">'+overall+'<small>分</small></div>'+
+    '<div class="overall-score"><span data-count="'+overall+'">'+overall+'</span><small>分</small></div>'+
     '<p class="verdict-line">'+verdict+'</p>'+
     '<p class="pair-line">'+esc(A.name)+' '+STEMS[A.c.me]+ELS[A.c.meEl]+
     '<span class="heart" aria-hidden="true">✦</span>'+esc(B.name)+' '+STEMS[B.c.me]+ELS[B.c.meEl]+'</p>'+
@@ -3604,6 +3604,35 @@ body:not(.home-view) #s-today .daily-quote{overflow:hidden;border-color:rgba(220
 
 </style>
 
+<style id="light-anim">
+/* 輕量動畫：五行/運勢條入場、星空微閃爍（克制，尊重 reduced-motion） */
+.el-fill,.score-fill{transform-origin:left center;animation:barGrow .9s cubic-bezier(.22,.8,.32,1) both}
+.el-cards .el-card:nth-child(2) .el-fill{animation-delay:.07s}
+.el-cards .el-card:nth-child(3) .el-fill{animation-delay:.14s}
+.el-cards .el-card:nth-child(4) .el-fill{animation-delay:.21s}
+.el-cards .el-card:nth-child(5) .el-fill{animation-delay:.28s}
+.score-bars .score-bar:nth-child(2) .score-fill{animation-delay:.08s}
+.score-bars .score-bar:nth-child(3) .score-fill{animation-delay:.16s}
+.score-bars .score-bar:nth-child(4) .score-fill{animation-delay:.24s}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.overall-score [data-count]{background:linear-gradient(180deg,#FFF3CF,#F0D28E 48%,#C79E52);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 10%,rgba(255,243,207,.9) 50%,transparent 56%),
+    radial-gradient(1px 1px at 82% 16%,rgba(234,240,255,.8) 50%,transparent 56%),
+    radial-gradient(1px 1px at 64% 6%,rgba(255,209,102,.75) 50%,transparent 56%),
+    radial-gradient(1.2px 1.2px at 30% 30%,rgba(234,240,255,.65) 50%,transparent 56%),
+    radial-gradient(1px 1px at 92% 42%,rgba(234,240,255,.7) 50%,transparent 56%),
+    radial-gradient(1px 1px at 8% 56%,rgba(255,243,207,.6) 50%,transparent 56%),
+    radial-gradient(1.2px 1.2px at 74% 72%,rgba(185,168,232,.7) 50%,transparent 56%),
+    radial-gradient(1px 1px at 44% 86%,rgba(234,240,255,.6) 50%,transparent 56%);
+  animation:starTwinkle 6s ease-in-out infinite alternate}
+@keyframes starTwinkle{from{opacity:.28}to{opacity:.58}}
+@media(prefers-reduced-motion:reduce){
+  .el-fill,.score-fill{animation:none!important}
+  body::after{animation:none!important}
+}
+</style>
 <style>.date-wrap{position:relative;display:block}.date-wrap input[type=text]{width:100%;padding-right:76px;box-sizing:border-box;transition:border-color .18s ease,box-shadow .18s ease}.date-cal{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;min-width:40px;border-radius:10px;border:1px solid rgba(232,200,122,.55);background:rgba(18,24,41,.65);color:#E9CB87;cursor:pointer;font-size:17px}
 .date-wrap.date-error input[type=text]{border-color:#ff7a7a!important;box-shadow:0 0 0 3px rgba(255,90,90,.18)}
 .date-wrap.date-ok input[type=text]{border-color:#FFD166!important;box-shadow:0 0 0 3px rgba(255,209,102,.16)}
@@ -3788,5 +3817,53 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 
-</script></body>
+</script>
+<script>
+/* 輕量數字跳動：只在元素進入畫面時跑一次；reduced-motion 直接顯示最終值 */
+(function(){
+  var reduce=false;
+  try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+  function run(el){
+    if(el.getAttribute("data-counted"))return;
+    el.setAttribute("data-counted","1");
+    var target=parseFloat(el.getAttribute("data-count"));
+    if(!isFinite(target))return;
+    var suffix=el.getAttribute("data-suffix")||"";
+    if(reduce||target<=0){el.textContent=Math.round(target)+suffix;return;}
+    var dur=900,start=null;
+    function step(ts){
+      if(start===null)start=ts;
+      var t=Math.min(1,(ts-start)/dur);
+      var eased=1-Math.pow(1-t,3);
+      el.textContent=Math.round(target*eased)+suffix;
+      if(t<1)requestAnimationFrame(step);
+      else el.textContent=Math.round(target)+suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  var io=null;
+  if("IntersectionObserver" in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){run(en.target);io.unobserve(en.target);}
+      });
+    },{threshold:0.35});
+  }
+  function scan(root){
+    var els=(root&&root.querySelectorAll)?root.querySelectorAll("[data-count]:not([data-counted])"):[];
+    Array.prototype.forEach.call(els,function(el){
+      if(io)io.observe(el);else run(el);
+    });
+  }
+  scan(document);
+  if("MutationObserver" in window){
+    var pending=false;
+    new MutationObserver(function(){
+      if(pending)return;pending=true;
+      requestAnimationFrame(function(){pending=false;scan(document);});
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
+</body>
 </html>
